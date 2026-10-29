@@ -321,6 +321,7 @@
 		"includes/backend/ServiceWiring.php"
 	],
 	"Hooks": {
+		"APIAfterExecute": "api",
 		"APIGetAllowedParams": "api",
 		"APIQueryAfterExecute": "api",
 		"ArticleDeleteComplete": "main",
@@ -389,7 +390,8 @@
 		"api": {
 			"class": "FlaggedRevsApiHooks",
 			"services": [
-				"ConnectionProvider"
+				"ConnectionProvider",
+				"HideUserUtils"
 			]
 		},
 		"contributions": {
