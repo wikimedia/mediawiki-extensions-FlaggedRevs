@@ -3,15 +3,33 @@
 // phpcs:disable MediaWiki.Commenting.FunctionComment.MissingDocumentationPublic
 
 use MediaWiki\Api\ApiBase;
+use MediaWiki\Api\ApiMain;
+use MediaWiki\Api\ApiQuery;
 use MediaWiki\Api\ApiQueryRevisions;
+use MediaWiki\Api\Hook\APIAfterExecuteHook;
 use MediaWiki\Api\Hook\APIGetAllowedParamsHook;
 use MediaWiki\Api\Hook\APIQueryAfterExecuteHook;
-use MediaWiki\MediaWikiServices;
+use MediaWiki\Block\HideUserUtils;
+use MediaWiki\Revision\RevisionRecord;
+use Wikimedia\Rdbms\IConnectionProvider;
+use Wikimedia\Rdbms\IReadableDatabase;
+use Wikimedia\Rdbms\SelectQueryBuilder;
 
 class FlaggedRevsApiHooks implements
+	APIAfterExecuteHook,
 	APIGetAllowedParamsHook,
 	APIQueryAfterExecuteHook
 {
+
+	/** @var WeakMap<ApiMain, true> Requests that reveal a hidden reviewer name */
+	private WeakMap $revealedHiddenReviewer;
+
+	public function __construct(
+		private readonly IConnectionProvider $dbProvider,
+		private readonly HideUserUtils $hideUserUtils
+	) {
+		$this->revealedHiddenReviewer = new WeakMap();
+	}
 
 	/**
 	 * @inheritDoc
@@ -59,8 +77,7 @@ class FlaggedRevsApiHooks implements
 		}
 
 		// Construct SQL Query
-		$db = MediaWikiServices::getInstance()->getConnectionProvider()
-			->getReplicaDatabase( false, 'api' );
+		$db = $this->dbProvider->getReplicaDatabase( false, 'api' );
 
 		$qb = $db->newSelectQueryBuilder()
 			->select( [
@@ -68,10 +85,17 @@ class FlaggedRevsApiHooks implements
 				'fr_rev_id',
 				'fr_timestamp',
 				'fr_tags',
-				'user_name'
+				'fr_user',
+				'user_name',
+				'rev_deleted',
+				'rev_author' => 'author.actor_user'
 			] )
 			->from( 'flaggedrevs' )
-			->join( 'user', null, 'fr_user=user_id' );
+			->join( 'user', null, 'fr_user=user_id' )
+			->join( 'revision', null, 'rev_id=fr_rev_id' )
+			->join( 'actor', 'author', 'author.actor_id=rev_actor' );
+		$this->hideUserUtils->addFieldToBuilder( $qb, 'fr_user' );
+		$this->addReviewLogFields( $qb, $db );
 
 		$where = [];
 		// Construct WHERE-clause to avoid multiplying the number of scanned rows
@@ -86,6 +110,9 @@ class FlaggedRevsApiHooks implements
 
 		$res = $qb->caller( __METHOD__ )->fetchResultSet();
 
+		$authority = $module->getAuthority();
+		$canSeeHiddenUsers = $authority->isAllowed( 'hideuser' );
+
 		// Add flagging data to result array
 		foreach ( $res as $row ) {
 			$index = $pageids[$row->fr_page_id][$row->fr_rev_id];
@@ -97,11 +124,84 @@ class FlaggedRevsApiHooks implements
 				'level_text' 	=> 'stable',
 				'tags' => array_merge( FlaggedRevision::getDefaultTags(), $tags ),
 			];
+			// The flaggedrevs table has no suppression field, so also honour
+			// the hideuser block and the review log entries (T433020).
+			$canSee = true;
+			if ( $row->hu_deleted ) {
+				$canSee = $canSeeHiddenUsers;
+				if ( $canSee ) {
+					$data['userhidden'] = true;
+				}
+			}
+			if ( $row->fr_log_user_deleted ) {
+				$logBits = LogPage::DELETED_USER;
+				if ( $row->fr_log_user_suppressed ) {
+					$logBits |= LogPage::DELETED_RESTRICTED;
+					$data['suppressed'] = true;
+				}
+				$data['userhidden'] = true;
+				$canSee = $canSee && LogEventsList::userCanBitfield( $logBits, LogPage::DELETED_USER, $authority );
+			}
+			// Autoreviews are not logged, so also honour the revision's own user
+			// field when its author is the reviewer
+			$revDeleted = (int)$row->rev_deleted;
+			if ( (int)$row->rev_author === (int)$row->fr_user && ( $revDeleted & RevisionRecord::DELETED_USER ) ) {
+				if ( $revDeleted & RevisionRecord::DELETED_RESTRICTED ) {
+					$data['suppressed'] = true;
+				}
+				$data['userhidden'] = true;
+				$canSee = $canSee &&
+					RevisionRecord::userCanBitfield( $revDeleted, RevisionRecord::DELETED_USER, $authority );
+			}
+			if ( !$canSee ) {
+				unset( $data['user'] );
+			} elseif ( isset( $data['userhidden'] ) ) {
+				$this->revealedHiddenReviewer[$module->getMain()] = true;
+			}
 			$result->addValue(
 				[ 'query', 'pages', $row->fr_page_id, 'revisions', $index ],
 				'flagged',
 				$data
 			);
 		}
+	}
+
+	/**
+	 * Revealing a hidden reviewer name depends on the requester's rights, but the
+	 * revisions module only varies the cache mode for revision deletion rights.
+	 *
+	 * @inheritDoc
+	 */
+	public function onAPIAfterExecute( $module ) {
+		if ( $module instanceof ApiQuery && isset( $this->revealedHiddenReviewer[$module->getMain()] ) ) {
+			$module->getMain()->setCacheMode( 'private' );
+		}
+	}
+
+	/**
+	 * Add fields telling if a review log entry by the reviewer has the user field suppressed.
+	 * Only the entries of the recorded reviewer count: other people can review the same
+	 * revision too. The rev_id is cast so the log_search index stays usable.
+	 */
+	private function addReviewLogFields( SelectQueryBuilder $qb, IReadableDatabase $db ): void {
+		$logging = $db->tableName( 'logging' );
+		$logSearch = $db->tableName( 'log_search' );
+		$actor = $db->tableName( 'actor' );
+		$revId = $db->buildStringCast( 'fr_rev_id' );
+		$user = LogPage::DELETED_USER;
+		$both = LogPage::DELETED_USER | LogPage::DELETED_RESTRICTED;
+		$exists = static fn ( string $cond ): string =>
+			"EXISTS (SELECT 1 FROM $logging JOIN $logSearch ON ls_log_id = log_id " .
+			"JOIN $actor ON actor_id = log_actor " .
+			"WHERE log_type = 'review' AND ls_field = 'rev_id' AND ls_value = $revId " .
+			"AND actor_user = fr_user AND $cond)";
+		$qb->field(
+			$exists( $db->bitAnd( 'log_deleted', $user ) . ' != 0' ),
+			'fr_log_user_deleted'
+		);
+		$qb->field(
+			$exists( $db->bitAnd( 'log_deleted', $both ) . " = $both" ),
+			'fr_log_user_suppressed'
+		);
 	}
 }

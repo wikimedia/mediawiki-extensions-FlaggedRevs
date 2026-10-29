@@ -334,6 +334,7 @@
 		"includes/backend/ServiceWiring.php"
 	],
 	"Hooks": {
+		"APIAfterExecute": "api",
 		"APIGetAllowedParams": "api",
 		"APIQueryAfterExecute": "api",
 		"ArticleDeleteComplete": "main",
@@ -400,7 +401,10 @@
 	"HookHandlers": {
 		"api": {
 			"class": "FlaggedRevsApiHooks",
-			"services": []
+			"services": [
+				"ConnectionProvider",
+				"HideUserUtils"
+			]
 		},
 		"contributions": {
 			"class": "\\MediaWiki\\Extension\\FlaggedRevs\\Backend\\FlaggedRevsContributionsHooks",
