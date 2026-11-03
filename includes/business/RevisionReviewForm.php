@@ -270,9 +270,18 @@ class RevisionReviewForm extends FRGenericSubmitForm {
 	 * @return bool
 	 */
 	private function isAllowed() {
-		// Basic permission check
-		return ( $this->title && MediaWikiServices::getInstance()->getPermissionManager()
-			->userCan( 'review', $this->user, $this->title ) );
+		$permissionManager = MediaWikiServices::getInstance()->getPermissionManager();
+		if ( !$permissionManager->userCan( 'review', $this->user, $this->title ) ) {
+			return false;
+		}
+		// T440770: Rejecting creates a new revision, so it also requires the edit right
+		if (
+			$this->getAction() === self::ACTION_REJECT &&
+			!$permissionManager->userCan( 'edit', $this->user, $this->title )
+		) {
+			return false;
+		}
+		return true;
 	}
 
 	/**

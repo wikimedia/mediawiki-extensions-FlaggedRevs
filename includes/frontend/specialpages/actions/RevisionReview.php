@@ -162,7 +162,13 @@ class RevisionReview extends UnlistedSpecialPage {
 				$out->showErrorPage( 'internalerror', 'nopagetext' );
 				return;
 			} elseif ( $status === 'review_denied' || $status === 'review_bad_key' ) {
-				throw new PermissionsError( 'badaccess-group0' );
+				// Accepting requires the "review" user right. Rejecting requires both "review"
+				// and "edit". Figure out which one is the problem, so we can pass it to
+				// PermissionError.
+				$missingRight = $status === 'review_denied' &&
+					$form->getAction() === RevisionReviewForm::ACTION_REJECT &&
+					$this->getAuthority()->isAllowed( 'review' ) ? 'edit' : 'review';
+				throw new PermissionsError( $missingRight );
 			} elseif ( $status === 'review_bad_oldid' ) {
 				$out->showErrorPage( 'internalerror', 'revreview-revnotfound' );
 			} elseif ( $status === 'review_not_flagged' ) {
