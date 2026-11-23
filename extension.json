@@ -497,7 +497,8 @@
 				"accuracy": {
 					"levels": 3
 				}
-			}
+			},
+			"merge_strategy": "provide_default"
 		},
 		"FlaggedRevsTagsRestrictions": {
 			"description": [
@@ -510,7 +511,8 @@
 					"review": 1,
 					"autoreview": 1
 				}
-			}
+			},
+			"merge_strategy": "provide_default"
 		},
 		"FlaggedRevsRestrictionLevels": {
 			"description": "Restriction levels for 'autoreview'/'review' rights. When a level is selected for a page, an edit made by a user will not be auto-reviewed if the user lacks the specified permission. Levels are set at the Stabilization special page.",
