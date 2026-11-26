@@ -32,6 +32,14 @@ class Stabilization extends UnlistedSpecialPage {
 		return 'stablesettings';
 	}
 
+	/** @inheritDoc */
+	public function checkPermissions() {
+		// Anyone can view the settings, the right is only needed to change them
+		if ( $this->getRequest()->wasPosted() ) {
+			parent::checkPermissions();
+		}
+	}
+
 	/**
 	 * @inheritDoc
 	 */
