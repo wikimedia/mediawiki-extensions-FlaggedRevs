@@ -33,7 +33,8 @@
 			"Wladek92",
 			"Zetud",
 			"Mahabarata",
-			"SaldırganSincap"
+			"SaldırganSincap",
+			"Eihel"
 		]
 	},
 	"action-autoreview": "avoir ses propres modifications marquées automatiquement comme « vérifiées »",
@@ -194,7 +195,7 @@
 	"log-action-filter-stable-config": "Nouvelle configuration",
 	"log-action-filter-stable-modify": "Configuration modifiée",
 	"log-action-filter-stable-reset": "Réinitialisation de la configuration",
-	"log-action-filter-stable-move_stable": "Configuration modifiée",
+	"log-action-filter-stable-move_stable": "Réinitialisation de la configuration",
 	"fr-revision-info-dialog": "Les informations ci-dessus sont fournies à nos lecteurs pour rester informés de l'état actuel du contenu de cette page.",
 	"fr-revision-info-dialog-review-button": "Revoir...",
 	"fr-revision-info-dialog-cancel-button": "Annuler",
