@@ -87,6 +87,7 @@
 	"revreview-quick-basic-same": "'''[[{{MediaWiki:Validationpage}}|Kord vaadatud]]'''",
 	"revreview-quick-none": "'''Kord vaatamata'''",
 	"revreview-basic-title": "See versioon leheküljest on kord vaadatud.",
+	"revreview-unchecked-title": "Seda lehekülge on kord vaadatud",
 	"revreview-dialog-title": "Lehekülje versiooni olek",
 	"revreview-quick-basic-same-title": "'''Kord vaadatud'''",
 	"revreview-visibility-synced": "'''Sellel lehekülje on uuendatud [[{{MediaWiki:Validationpage}}|püsiv versioon]]. Lehekülje püsivussätteid saab [{{fullurl:{{#Special:Stabilization}}|page={{FULLPAGENAMEE}}}} muuta].'''",
