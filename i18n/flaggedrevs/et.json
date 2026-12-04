@@ -91,6 +91,7 @@
 	"revreview-quick-none": "'''Kord vaatamata'''",
 	"revreview-quick-see-basic": "[{{fullurl:{{FULLPAGENAMEE}}|oldid=$1&diff=cur}} Vaata ootel muudatused üle]",
 	"revreview-basic-title": "See versioon leheküljest on kord vaadatud.",
+	"revreview-unchecked-title": "Seda lehekülge on kord vaadatud",
 	"revreview-dialog-title": "Lehekülje versiooni olek",
 	"revreview-quick-basic-same-title": "'''Kord vaadatud'''",
 	"revreview-toggle-title": "Näita või peida üksikasjad",
