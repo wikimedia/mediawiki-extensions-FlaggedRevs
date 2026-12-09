@@ -1,8 +1,11 @@
 {
 	"@metadata": {
 		"authors": [
-			"Dimension10"
+			"Dimension10",
+			"Srf123"
 		]
 	},
-	"revreview-log": "ಟಿಪ್ಪಣಿ :"
+	"revreview-log": "ಟಿಪ್ಪಣಿ :",
+	"revreview-reject-summary": "ಸಾರಾಂಶ:",
+	"revreview-reject-cancel": "ರದ್ದುಮಾಡಿ"
 }
