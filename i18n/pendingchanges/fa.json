@@ -11,7 +11,8 @@
 			"Ladsgroup",
 			"Mardetanha",
 			"Mjbmr",
-			"Wayiran"
+			"Wayiran",
+			"LProfo"
 		]
 	},
 	"pendingchanges": "صفحه‌های دارای تغییرات در حال انتظار",
@@ -35,7 +36,7 @@
 	"pendingchanges-table-size": "اندازه",
 	"pendingchanges-table-pending-since": "از",
 	"pendingchanges-table-quality": "کیفیت",
-	"pendingchanges-table-watching": "پی‌گیری‌کنندکان فعال",
+	"pendingchanges-table-watching": "پیگیری‌کنندگان فعال",
 	"pendingchanges-table-history": "تاریخچه",
 	"pendingchanges-table-review": "بازبینی",
 	"pendingchanges-table-revision-history": "تاریخچه",

@@ -1,10 +1,11 @@
 {
 	"@metadata": {
 		"authors": [
-			"Candalua"
+			"Candalua",
+			"Vajotwo"
 		]
 	},
-	"stabilization-tab": "c. q.",
+	"stabilization-tab": "Verìfega",
 	"stabilization": "Stabilizassion de pagina",
 	"stabilization-text": "'''Canbia le inpostassion qua soto par stabilir come la version stabile de [[:$1|$1]] la vegna selessionà e mostrà.'''",
 	"stabilization-perm": "No ti gà i permessi necessari par canbiar le inpostassion de la version publicà.\nChì ghe xe le inpostassion atuali par [[:$1|$1]]:",
