@@ -528,17 +528,6 @@ class FlaggedRevs {
 	# ################ Other utility functions #################
 
 	/**
-	 * Get minimum level tags for a tier
-	 * @deprecated Use quickTag() instead.
-	 * @return array<string,int>
-	 */
-	public static function quickTags() {
-		return self::useOnlyIfProtected() ?
-			[] :
-			[ self::getTagName() => 1 ];
-	}
-
-	/**
 	 * Get minimum level tag for the default tier,
 	 * or `null` if FlaggedRevs is used in protection mode
 	 */
@@ -664,7 +653,7 @@ class FlaggedRevs {
 						$flags = self::getAutoReviewTags( $user, $oldSv->getTags() );
 					}
 				} else { // new page?
-					$flags = self::quickTags();
+					$flags = [ self::getTagName() => self::quickTag() ];
 				}
 				if ( !is_array( $flags ) ) {
 					return false; // can't auto-review this revision

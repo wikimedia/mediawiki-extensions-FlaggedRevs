@@ -74,7 +74,8 @@ class ReviewAllPages extends Maintenance {
 		$blockEnd = (int)( $start + $this->mBatchSize - 1 );
 		$count = 0;
 		$changed = 0;
-		$flags = FlaggedRevs::quickTags(); // Assume basic level
+		// Assume basic level
+		$flags = FlaggedRevs::useOnlyIfProtected() ? [] : [ FlaggedRevs::getTagName() => FlaggedRevs::quickTag() ];
 
 		$wikiPageFactory = $services->getWikiPageFactory();
 		$revisionStore = $services->getRevisionStore();

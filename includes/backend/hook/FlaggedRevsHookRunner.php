@@ -13,7 +13,6 @@ use MediaWiki\User\UserIdentity;
  */
 class FlaggedRevsHookRunner implements
 	RevisionFromEditCompleteHook,
-	FlaggedRevsRevisionReviewFormAfterDoSubmitHook,
 	FlaggedRevsStabilitySettingsChangedHook
 {
 
@@ -38,17 +37,6 @@ class FlaggedRevsHookRunner implements
 		$this->hookContainer->run(
 			'RevisionFromEditComplete',
 			[ $wikiPage, $rev, $originalRevId, $user, &$tags ]
-		);
-	}
-
-	/**
-	 * @param RevisionReviewForm $form
-	 * @param string|bool $status
-	 */
-	public function onFlaggedRevsRevisionReviewFormAfterDoSubmit( $form, $status ) {
-		$this->hookContainer->run(
-			'FlaggedRevsRevisionReviewFormAfterDoSubmit',
-			[ $form, $status ]
 		);
 	}
 

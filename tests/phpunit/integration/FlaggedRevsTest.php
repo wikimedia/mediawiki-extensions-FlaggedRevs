@@ -106,7 +106,6 @@ class FlaggedRevsTest extends MediaWikiIntegrationTestCase {
 				'expected' => [
 					'binaryFlagging' => true,
 					'quickTag' => null,
-					'quickTags' => [],
 					'useOnlyIfProtected' => true,
 				]
 			],
@@ -118,7 +117,6 @@ class FlaggedRevsTest extends MediaWikiIntegrationTestCase {
 				'expected' => [
 					'getRestrictionLevels' => [ 'user-with-power' ],
 					'quickTag' => null,
-					'quickTags' => [],
 					'useOnlyIfProtected' => true,
 					'useProtectionLevels' => true,
 				]
@@ -131,7 +129,6 @@ class FlaggedRevsTest extends MediaWikiIntegrationTestCase {
 				'expected' => [
 					'isStableShownByDefault' => false,
 					'quickTag' => null,
-					'quickTags' => [],
 					'useOnlyIfProtected' => true,
 				]
 			],
@@ -144,7 +141,6 @@ class FlaggedRevsTest extends MediaWikiIntegrationTestCase {
 					'binaryFlagging' => true,
 					'getMaxLevel' => 2,
 					'quickTag' => null,
-					'quickTags' => [],
 					'useOnlyIfProtected' => true,
 				]
 			],
@@ -177,7 +173,6 @@ class FlaggedRevsTest extends MediaWikiIntegrationTestCase {
 			[ [ FlaggedRevs::class, 'inclusionSetting' ], FR_INCLUDES_CURRENT ],
 			[ [ FlaggedRevs::class, 'isStableShownByDefault' ], false ],
 			[ [ FlaggedRevs::class, 'quickTag' ], 1 ],
-			[ [ FlaggedRevs::class, 'quickTags' ], [ 'default' => 1 ] ],
 			[ [ FlaggedRevs::class, 'useOnlyIfProtected' ], false ],
 			[ [ FlaggedRevs::class, 'useProtectionLevels' ], false ],
 		];

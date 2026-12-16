@@ -449,11 +449,6 @@ class RevisionReviewForm extends FRGenericSubmitForm {
 			}
 		}
 
-		( new FlaggedRevsHookRunner( $services->getHookContainer() ) )->onFlaggedRevsRevisionReviewFormAfterDoSubmit(
-			$this,
-			$status
-		);
-
 		return $status;
 	}
 

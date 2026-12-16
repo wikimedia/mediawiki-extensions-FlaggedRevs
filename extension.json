@@ -218,7 +218,6 @@
 		"PageStabilityProtectForm": "includes/business/PageStabilityProtectForm.php",
 		"FlaggablePageView": "includes/frontend/FlaggablePageView.php",
 		"FlaggedRevsHookRunner": "includes/backend/hook/FlaggedRevsHookRunner.php",
-		"FlaggedRevsRevisionReviewFormAfterDoSubmitHook": "includes/backend/hook/FlaggedRevsRevisionReviewFormAfterDoSubmitHook.php",
 		"MediaWiki\\Extension\\FlaggedRevs\\Backend\\Hook\\FlaggedRevsStabilitySettingsChangedHook": "includes/backend/hook/FlaggedRevsStabilitySettingsChangedHook.php",
 		"FlaggedRevsReviewLogFormatter": "includes/frontend/FlaggedRevsReviewLogFormatter.php",
 		"FlaggedRevsStableLogFormatter": "includes/frontend/FlaggedRevsStableLogFormatter.php",
@@ -445,11 +444,6 @@
 		"scribunto": {
 			"class": "MediaWiki\\Extension\\FlaggedRevs\\Backend\\ScribuntoHooks",
 			"services": []
-		}
-	},
-	"DeprecatedHooks": {
-		"FlaggedRevsRevisionReviewFormAfterDoSubmit": {
-			"deprecatedVersion": "1.41"
 		}
 	},
 	"config": {

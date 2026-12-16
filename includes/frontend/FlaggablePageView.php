@@ -83,16 +83,6 @@ class FlaggablePageView extends ContextSource {
 	}
 
 	/**
-	 * Get the FlaggablePageView for this request
-	 *
-	 * @deprecated Use ::newFromTitle() instead
-	 * @return self
-	 */
-	public static function singleton(): FlaggablePageView {
-		return self::newFromTitle( RequestContext::getMain()->getTitle() );
-	}
-
-	/**
 	 * @param Title|PageIdentity $title
 	 */
 	private function __construct( PageIdentity $title ) {
