@@ -1,13 +1,39 @@
 {
 	"@metadata": {
 		"authors": [
-			"Saraiki"
+			"Saraiki",
+			"Tauqeerkhansurani"
 		]
 	},
+	"stabilization-tab": "جانچو",
+	"stabilization": "صفحہ استحکام",
+	"stabilization-text": "'''[[:$1|$1]] دے مستحکم نسخے کوں منتخب تے ݙکھاوݨ دے طریقے کوں ترتیب ݙیوݨ واسطے ہیٹھ ݙتیاں ڳئیاں ترتیبات تبدیل کرو۔'''",
+	"stabilization-perm": "تساݙے اکاؤنٹ کوں مستحکم نسخہ ترتیب تبدیل کرݨ دی اجازت کائنی۔ اتھاں [[:$1|$1]] واسطے موجودہ ترتیبات ہن:",
+	"stabilization-page": "صفحے دا ناں:",
+	"stabilization-leg": "مستحکم نسخہ ترتیبات دی تصدیق کرو",
+	"stabilization-def": "ڈیفالٹ صفحہ منظر تے ݙکھایا ڳیا نسخہ",
+	"stabilization-def1": "مستحکم نسخہ؛ اگر موجود نہ ہووے، تاں تازہ ترین نسخہ",
+	"stabilization-def2": "تازہ ترین نسخہ",
+	"stabilization-restrict": "جائزہ/خودکار جائزہ پابندیاں",
+	"stabilization-restrict-none": "کوئی اضافی پابندیاں کائنی",
+	"stabilization-submit": "تصدیق کرو",
+	"stabilization-notexists": "\"[[:$1|$1]]\" ناں آلا کوئی صفحہ کائنی۔ کوئی ترتیب ممکن کائنی۔",
+	"stabilization-notcontent": "صفحے \"[[:$1|$1]]\" دا جائزہ نی گھدا ونڄ سڳدا۔ کوئی ترتیب ممکن کائنی۔",
 	"stabilization-comment": "وجہ:",
 	"stabilization-otherreason": "ہور وجہ:",
 	"stabilization-expiry": "مُکسی:",
 	"stabilization-othertime": "ٻیا ویلا:",
 	"stabilization-def-short": "پہلے کنوں طے تھیا ہویا",
-	"stabilization-def-short-0": "موجودہ"
+	"stabilization-def-short-0": "موجودہ",
+	"stabilization-def-short-1": "مستحکم",
+	"stabilize_page_invalid": "ہدف صفحے دا عنوان غلط ہے۔",
+	"stabilize_page_notexists": "ہدف صفحہ موجود کائنی۔",
+	"stabilize_page_unreviewable": "ہدف صفحہ جائزہ دے قابل ناں تھاں وچ کائنی۔",
+	"stabilize_invalid_autoreview": "غلط خودکار جائزہ پابندی۔",
+	"stabilize_invalid_level": "غلط حفاظت سطح۔",
+	"stabilize_expiry_invalid": "غلط ختم تھیوݨ دی تاریخ۔",
+	"stabilize_expiry_old": "اے ختم تھیوݨ دا ویلہ پہلے توں گزر چکیا ہے۔",
+	"stabilize_denied": "اجازت مسترد۔",
+	"stabilize-expiring": "$1 کوں ختم تھیندے (UTC)",
+	"stabilization-review": "موجودہ نظرثانی کوں جانچ شدہ نشان زد کرو"
 }
