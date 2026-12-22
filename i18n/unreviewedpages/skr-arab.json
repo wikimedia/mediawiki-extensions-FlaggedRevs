@@ -1,8 +1,21 @@
 {
 	"@metadata": {
 		"authors": [
-			"Saraiki"
+			"Saraiki",
+			"Tauqeerkhansurani"
 		]
 	},
-	"unreviewedpages-category": "ونکی:"
+	"unreviewedpages": "غیر جائزہ شدہ صفحے",
+	"unreviewedpages-legend": "غیر جائزہ شدہ مواد صفحے درج کرو",
+	"unreviewedpages-category": "ونکی:",
+	"unreviewedpages-showhide-redirect": "$1 ری ڈائریکٹس",
+	"unreviewedpages-diff": "جائزہ گھنو",
+	"unreviewedpages-unwatched": "(غیر نگرانی شدہ)",
+	"unreviewedpages-watched": "($1 سرگرم {{PLURAL:$1|ورتن آلا|ورتن آلے}} نگرانی کریندے پئین)",
+	"unreviewedpages-list": "اے صفحہ مواد صفحے درج کریندے جنہاں دا حالے [[{{MediaWiki:Validationpage}}|جائزہ]] مخصوص سطح تئیں ''کائنی'' گھدا ڳیا۔",
+	"unreviewedpages-none": "فی الحال ایں معیار تے پورا اترݨ آلا کوئی صفحہ کائنی۔",
+	"unreviewedpages-viewing": "(جائزے دے تحت)",
+	"unreviewedpages-hours": "($1 {{PLURAL:$1|گھنٹہ|گھنٹے}})",
+	"unreviewedpages-days": "($1 {{PLURAL:$1|ݙینہہ}})",
+	"unreviewedpages-recent": "(1 گھنٹے توں گھٹ)"
 }

@@ -1,9 +1,24 @@
 {
 	"@metadata": {
 		"authors": [
-			"Saraiki"
+			"Saraiki",
+			"Tauqeerkhansurani"
 		]
 	},
+	"validationstatistics": "صفحہ جائزہ اعداد و شمار",
+	"validationstatistics-users": "'''{{SITENAME}}''' وچ فی الحال '''[[Special:ListUsers/editor|$1]]''' {{PLURAL:$1|ورتن آلا|ورتن آلے}} ہن جنہاں کول [[{{MediaWiki:Validationpage}}|مدیر]] حقوق ہن۔\n\nمدیر قائم شدہ ورتن آلے ہن جیہڑے صفحیاں دیاں نظرثانیاں دی سرسری جانچ کر سڳدن۔",
+	"validationstatistics-lastupdate": "ہیٹھ ݙتا ڳیا ڈیٹا آخری واری $1 کوں $2 تے اپ ڈیٹ کیتا ڳیا ہا۔",
+	"validationstatistics-pndtime": "قائم شدہ ورتن آلیاں ولوں چیک کیتیاں ڳئیاں ترمیماں ''{{int:validationstatistics-stable}}'' سمجھیاں ویندیاں ہن۔\n\n[[Special:OldReviewedPages|اوہ صفحات جتھاں ترمیماں ہݨ جائزے دے منتظر ہن]] کیتے جائزے دی اوسط تاخیر '''$1''' ہے؛ تاخیر اے ناپدی ہے جو سب توں پراݨی زیر التوا ترمیم کتنی دیر توں بغیر جائزے دے ہے۔",
+	"validationstatistics-revtime": "لاگ ان نہ تھیوݨ آلے ''ورتݨ آلیاں'' دیاں ترمیماں دے جائزے کیتے اوسط انتظار '''$1''' ہے؛ درمیانی '''$2''' ہے۔\n$3",
+	"validationstatistics-table": "ہر ناں جاہ کیتے صفحہ جائزہ اعداد و شمار ہیٹھ ݙکھائے ڳئے ہن، ری ڈائریکٹ صفحے خارج کر کے۔ صفحے {{int:validationstatistics-old}} سمجھے ویندن جے انہاں دیاں زیرِ التوا جائزہ ترمیماں ہوون؛ صفحے {{int:validationstatistics-latest}} سمجھے ویندن جے کوئی زیرِ التوا جائزہ ترمیم نہ ہووے۔",
+	"validationstatistics-ns": "ناں جاہ",
 	"validationstatistics-total": "ورقے",
-	"validationstatistics-stable": "ولدا ݙٹھے ہوئے"
+	"validationstatistics-stable": "ولدا ݙٹھے ہوئے",
+	"validationstatistics-latest": "ہم آہنگ",
+	"validationstatistics-synced": "ہم آہنگ/جائزہ شدہ",
+	"validationstatistics-old": "پرانا",
+	"validationstatistics-unreviewed": "غیر جائزہ شدہ",
+	"validationstatistics-utable": "ہیٹھ پچھلے {{PLURAL:$2|گھنٹے|$2 گھنٹیاں}} وچ {{PLURAL:$1|سبھ توں فعال جائزہ گھنݨ آلا|$1 سبھ توں فعال جائزہ گھنݨ آلے}} دی فہرست ہے۔",
+	"validationstatistics-user": "ورتݨ آلا",
+	"validationstatistics-reviews": "جائزے"
 }
