@@ -1,20 +1,35 @@
 {
 	"@metadata": {
 		"authors": [
-			"Saraiki"
+			"Saraiki",
+			"Tauqeerkhansurani"
 		]
 	},
+	"pendingchanges": "زیر التوا تبدیلیاں آلے صفحے",
+	"pendingchanges-legend": "زیر التوا تبدیلیاں آلے جائزہ شدہ صفحے درج کرو",
+	"pendingchanges-list": "اے صفحہ [[{{MediaWiki:Validationpage}}|جائزہ شدہ]] صفحے لسٹ کریندے جنہاں دی ہک یا ودھ ترمیماں جائزے دی منتظر ہن۔",
+	"pendingchanges-none": "فی الحال کوئی صفحہ انہاں معیاراں تے پورا نئیں اتردا۔",
 	"pendingchanges-hours": "$1 {{PLURAL:$1|گھنٹہ|گھنٹے}}",
 	"pendingchanges-days": "$1 {{PLURAL:$1|ݙینہ}}",
+	"pendingchanges-recent": "1 گھنٹے توں گھٹ",
 	"pendingchanges-category": "ونکی:",
 	"pendingchanges-limit": "حد",
 	"pendingchanges-edit-tag": "ٹیگ وچ تبدیلی کرو:",
 	"pendingchanges-edit-tag-any": "کوئی ٹیگ:",
+	"pendingchanges-onwatchlist": "میݙی واچ لسٹ تے صفحے",
+	"pendingchanges-stable": "مستحکم نسخہ ڈیفالٹ ہے",
+	"pendingchanges-diff": "جائزہ",
+	"pendingchanges-size": "ودھ توں ودھ تبدیلی (بائٹس):",
+	"pendingchanges-unwatched": "غیر نگرانی شدہ",
+	"pendingchanges-table-caption": "زیرِ التوا تبدیلیاں",
 	"pendingchanges-table-page": "ورقہ",
 	"pendingchanges-table-size": "سائز",
 	"pendingchanges-table-pending-since": "کنوں",
 	"pendingchanges-table-quality": "معیار",
+	"pendingchanges-table-watching": "فعال نگران",
 	"pendingchanges-table-history": "تاریخچہ",
 	"pendingchanges-table-review": "ولدا ݙیکھو",
-	"pendingchanges-table-revision-history": "تاریخچہ"
+	"pendingchanges-table-revision-history": "تاریخچہ",
+	"pendingchanges-table-footer": "فی الحال، $1 {{PLURAL:$2|تبدیلی زیرِ التوا ہے|تبدیلیاں زیرِ التوا ہن}}",
+	"pendingchanges-filter-submit-button-text": "زیرِ التوا تبدیلیاں فلٹر کرو"
 }
