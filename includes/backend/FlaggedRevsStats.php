@@ -21,10 +21,6 @@ class FlaggedRevsStats {
 			'reviewLag-anon-average' => '-',
 			'reviewLag-anon-median' => '-',
 			'reviewLag-anon-percentile' => [],
-			'reviewLag-user-sampleSize' => '-',
-			'reviewLag-user-average' => '-',
-			'reviewLag-user-median' => '-',
-			'reviewLag-user-percentile' => [],
 			'totalPages-NS' => [],
 			'reviewedPages-NS' => [],
 			'syncedPages-NS' => [],
@@ -55,16 +51,10 @@ class FlaggedRevsStats {
 					case 'reviewLag-anon-sampleSize':
 					case 'reviewLag-anon-average':
 					case 'reviewLag-anon-median':
-					case 'reviewLag-user-sampleSize':
-					case 'reviewLag-user-average':
-					case 'reviewLag-user-median':
 					case 'pendingLag-average':
 						$data[$key[0]] = (int)$row->frs_stat_val;
 						break;
 					case 'reviewLag-anon-percentile': // <stat name,percentile>
-					case 'reviewLag-user-percentile': // <stat name,percentile>
-						$data[$key[0]][$key[1]] = (int)$row->frs_stat_val;
-						break;
 					case 'totalPages-NS': // <stat name,namespace>
 					case 'reviewedPages-NS': // <stat name,namespace>
 					case 'syncedPages-NS': // <stat name,namespace>
@@ -99,32 +89,13 @@ class FlaggedRevsStats {
 		$avePET = self::getMeanPendingEditTime();
 
 		# Get wait (till review) time samples for anon edits...
-		$reviewDataAnon = self::getEditReviewTimes( $cache, 'anons' );
-		# Get wait (till review) time samples for logged-in user edits...
-		$reviewDataUser = self::getEditReviewTimes( $cache, 'users' );
+		$reviewDataAnon = self::getEditReviewTimes( $cache );
 
 		$dbw = MediaWikiServices::getInstance()->getConnectionProvider()->getPrimaryDatabase();
 		// The timestamp to identify this whole batch of data
 		$encDataTimestamp = $dbw->timestamp();
 
 		$dataSet = [];
-		// Data range for samples...
-		$dataSet[] = [
-			'frs_stat_key'  => 'reviewLag-anon-sampleStartTimestamp',
-			'frs_stat_val'  => $reviewDataAnon['sampleStartTS'] ?? 0, // unix
-			'frs_timestamp' => $encDataTimestamp ];
-		$dataSet[] = [
-			'frs_stat_key'  => 'reviewLag-user-sampleStartTimestamp',
-			'frs_stat_val'  => $reviewDataUser['sampleStartTS'] ?? 0, // unix
-			'frs_timestamp' => $encDataTimestamp ];
-		$dataSet[] = [
-			'frs_stat_key'  => 'reviewLag-anon-sampleEndTimestamp',
-			'frs_stat_val'  => $reviewDataAnon['sampleEndTS'] ?? 0, // unix
-			'frs_timestamp' => $encDataTimestamp ];
-		$dataSet[] = [
-			'frs_stat_key'  => 'reviewLag-user-sampleEndTimestamp',
-			'frs_stat_val'  => $reviewDataUser['sampleEndTS'] ?? 0, // unix
-			'frs_timestamp' => $encDataTimestamp ];
 		// All-namespace percentiles...
 		foreach ( $reviewDataAnon['percTable'] as $percentile => $seconds ) {
 			$dataSet[] = [
@@ -132,20 +103,10 @@ class FlaggedRevsStats {
 				'frs_stat_val'  => $seconds,
 				'frs_timestamp' => $encDataTimestamp ];
 		}
-		foreach ( $reviewDataUser['percTable'] as $percentile => $seconds ) {
-			$dataSet[] = [
-				'frs_stat_key'  => 'reviewLag-user-percentile:' . (int)$percentile,
-				'frs_stat_val'  => $seconds,
-				'frs_timestamp' => $encDataTimestamp ];
-		}
-		// Sample sizes...
+		// Sample size...
 		$dataSet[] = [
 			'frs_stat_key'  => 'reviewLag-anon-sampleSize',
 			'frs_stat_val'  => $reviewDataAnon['sampleSize'],
-			'frs_timestamp' => $encDataTimestamp ];
-		$dataSet[] = [
-			'frs_stat_key'  => 'reviewLag-user-sampleSize',
-			'frs_stat_val'  => $reviewDataUser['sampleSize'],
 			'frs_timestamp' => $encDataTimestamp ];
 
 		// All-namespace ave/med review lag & ave pending lag stats...
@@ -154,16 +115,8 @@ class FlaggedRevsStats {
 			'frs_stat_val'  => $reviewDataAnon['average'],
 			'frs_timestamp' => $encDataTimestamp ];
 		$dataSet[] = [
-			'frs_stat_key'  => 'reviewLag-user-average',
-			'frs_stat_val'  => $reviewDataUser['average'],
-			'frs_timestamp' => $encDataTimestamp ];
-		$dataSet[] = [
 			'frs_stat_key'  => 'reviewLag-anon-median',
 			'frs_stat_val'  => $reviewDataAnon['median'],
-			'frs_timestamp' => $encDataTimestamp ];
-		$dataSet[] = [
-			'frs_stat_key'  => 'reviewLag-user-median',
-			'frs_stat_val'  => $reviewDataUser['median'],
 			'frs_timestamp' => $encDataTimestamp ];
 		$dataSet[] = [
 			'frs_stat_key'  => 'pendingLag-average',
@@ -258,19 +211,16 @@ class FlaggedRevsStats {
 	}
 
 	/**
-	 * Get edit review time statistics (as recent as possible)
+	 * Get review time statistics for anon and temporary account edits (as recent as possible)
 	 * @param BagOStuff $cache
-	 * @param string $users string "anons" or "users"
 	 * @return array associative
 	 */
-	private static function getEditReviewTimes( $cache, $users ) {
+	private static function getEditReviewTimes( $cache ) {
 		$result = [
 			'average'       => 0,
 			'median'        => 0,
 			'percTable'     => [],
 			'sampleSize'    => 0,
-			'sampleStartTS' => null,
-			'sampleEndTS'   => null
 		];
 		if ( FlaggedRevs::useOnlyIfProtected() ) {
 			return $result; // disabled
@@ -332,24 +282,12 @@ class FlaggedRevsStats {
 
 		$tempUserConfig = MediaWikiServices::getInstance()->getTempUserConfig();
 
-		# User condition (anons/users)
-		if ( $users === 'anons' ) {
-			$anonConds = [ new RawSQLExpression( 'actor_user IS NULL' ) ];
-			if ( $tempUserConfig->isKnown() ) {
-				$anonConds[] = $tempUserConfig->getMatchCondition( $dbr, 'actor_name', IExpression::LIKE );
-			}
-
-			$userCondition = $dbr->orExpr( $anonConds );
-		} elseif ( $users === 'users' ) {
-			$userConds = [ new RawSQLExpression( 'actor_user IS NOT NULL' ) ];
-			if ( $tempUserConfig->isKnown() ) {
-				$userConds[] = $tempUserConfig->getMatchCondition( $dbr, 'actor_name', IExpression::NOT_LIKE );
-			}
-
-			$userCondition = $dbr->andExpr( $userConds );
-		} else {
-			throw new InvalidArgumentException( 'Invalid $users param given.' );
+		$anonConds = [ new RawSQLExpression( 'actor_user IS NULL' ) ];
+		if ( $tempUserConfig->isKnown() ) {
+			$anonConds[] = $tempUserConfig->getMatchCondition( $dbr, 'actor_name', IExpression::LIKE );
 		}
+		$userCondition = $dbr->orExpr( $anonConds );
+
 		# Avoid having to censor data
 		# Note: if no edits pending, $worstLagTS is the cur time just before we checked
 		# for the worst lag. Thus, new edits *right* after the check are properly excluded.
@@ -382,7 +320,7 @@ class FlaggedRevsStats {
 		# Get mod for edit spread
 		$fname = __METHOD__;
 		$edits = $cache->getWithSetCallback(
-			$cache->makeKey( 'flaggedrevs', 'rcEditCount', $users, $days ),
+			$cache->makeKey( 'flaggedrevs', 'rcEditCount', 'anons', $days ),
 			$cache::TTL_WEEK * 2,
 			static function () use ( $dbr, $fname, $userCondition, $timeCondition ) {
 				return (int)$dbr->newSelectQueryBuilder()
@@ -441,7 +379,6 @@ class FlaggedRevsStats {
 			->fetchResultSet();
 
 		$secondsR = 0; // total wait seconds for edits later reviewed
-		$secondsP = 0; // total wait seconds for edits still pending
 		$times = [];
 		if ( $res->numRows() ) {
 			# Get the elapsed times revs were pending (flagged time - edit time)
@@ -452,7 +389,7 @@ class FlaggedRevsStats {
 				$times[] = $time;
 			}
 			$sampleSize = count( $times );
-			$aveRT = ( $secondsR + $secondsP ) / $sampleSize; // sample mean
+			$aveRT = $secondsR / $sampleSize; // sample mean
 			sort( $times ); // order smallest -> largest
 			// Sample median
 			$rank = intval( round( count( $times ) / 2 + 0.5 ) - 1 );
@@ -467,8 +404,6 @@ class FlaggedRevsStats {
 			$result['median']        = $medianRT;
 			$result['percTable']     = $rPerTable;
 			$result['sampleSize']    = count( $times );
-			$result['sampleStartTS'] = $minTSUnix;
-			$result['sampleEndTS']   = $maxTSUnix;
 		}
 
 		return $result;

@@ -64,11 +64,10 @@ class UnreviewedPages extends SpecialPage {
 		$category = trim( $request->getVal( 'category', '' ) );
 		$catTitle = Title::makeTitleSafe( NS_CATEGORY, $category );
 		$this->category = $catTitle === null ? '' : $catTitle->getText();
-		$level = $request->getInt( 'level' );
 		$this->hideRedirs = $request->getBool( 'hideredirs', true );
 
 		$this->pager = new UnreviewedPagesPager( $this, !$this->isMiser,
-			$this->namespace, !$this->hideRedirs, $this->category, $level );
+			$this->namespace, !$this->hideRedirs, $this->category );
 
 		$this->showForm();
 		$this->showPageList();
@@ -319,58 +318,6 @@ class UnreviewedPages extends SpecialPage {
 		$dbw->newInsertQueryBuilder()
 			->insertInto( 'querycache_info' )
 			->row( [ 'qci_type' => 'fr_unreviewedpages', 'qci_timestamp' => $dbw->timestamp() ] )
-			->caller( __METHOD__ )
-			->execute();
-		$dbw->endAtomic( __METHOD__ );
-		$lbFactory->commitPrimaryChanges( __METHOD__ );
-
-		$insertRows = [];
-		// Find pages that were never marked as "quality"...
-		$res = $dbr->newSelectQueryBuilder()
-			->select( [ 'page_namespace', 'page_title', 'page_id' ] )
-			->from( 'page' )
-			->leftJoin( 'flaggedpages', null, 'fp_page_id = page_id' )
-			->where( [
-				'page_namespace' => $rNamespaces,
-				'page_is_redirect' => 0, // no redirects
-				$dbr->expr( 'fp_page_id', '=', null )->or( 'fp_quality', '=', 0 ),
-			] )
-			->limit( self::CACHE_SIZE )
-			->caller( __METHOD__ )
-			->fetchResultSet();
-		foreach ( $res as $row ) {
-			$insertRows[] = [
-				'qc_type'       => 'fr_unreviewedpages_q',
-				'qc_namespace'  => $row->page_namespace,
-				'qc_title'      => $row->page_title,
-				'qc_value'      => $row->page_id
-			];
-		}
-
-		$dbw->startAtomic( __METHOD__ );
-		# Clear out any old cached data
-		$dbw->newDeleteQueryBuilder()
-			->deleteFrom( 'querycache' )
-			->where( [ 'qc_type' => 'fr_unreviewedpages_q' ] )
-			->caller( __METHOD__ )
-			->execute();
-		# Insert new data...
-		if ( $insertRows ) {
-			$dbw->newInsertQueryBuilder()
-				->insertInto( 'querycache' )
-				->rows( $insertRows )
-				->caller( __METHOD__ )
-				->execute();
-		}
-		# Update the querycache_info record for the page
-		$dbw->newDeleteQueryBuilder()
-			->deleteFrom( 'querycache_info' )
-			->where( [ 'qci_type' => 'fr_unreviewedpages_q' ] )
-			->caller( __METHOD__ )
-			->execute();
-		$dbw->newInsertQueryBuilder()
-			->insertInto( 'querycache_info' )
-			->row( [ 'qci_type' => 'fr_unreviewedpages_q', 'qci_timestamp' => $dbw->timestamp() ] )
 			->caller( __METHOD__ )
 			->execute();
 		$dbw->endAtomic( __METHOD__ );

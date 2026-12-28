@@ -24,9 +24,6 @@ class UnreviewedPagesPager extends AlphabeticPager {
 	/** @var bool */
 	private $showredirs;
 
-	/** @var int */
-	private $level;
-
 	// Don't get too expensive
 	private const PAGE_LIMIT = 50;
 
@@ -38,10 +35,9 @@ class UnreviewedPagesPager extends AlphabeticPager {
 	 * @param int|null $namespace
 	 * @param bool $redirs
 	 * @param string|null $category
-	 * @param int $level
 	 */
 	public function __construct(
-		$form, $live, $namespace, $redirs = false, $category = null, $level = 0
+		$form, $live, $namespace, $redirs = false, $category = null
 	) {
 		$this->mForm = $form;
 		$this->live = (bool)$live;
@@ -55,7 +51,6 @@ class UnreviewedPagesPager extends AlphabeticPager {
 		}
 		$this->namespace = $namespace;
 		$this->category = $category ? str_replace( ' ', '_', $category ) : null;
-		$this->level = intval( $level );
 		$this->showredirs = (bool)$redirs;
 		parent::__construct();
 		// Don't get too expensive
@@ -93,17 +88,9 @@ class UnreviewedPagesPager extends AlphabeticPager {
 			->leftJoin( 'revision', null, 'rev_page=page_id' )
 			->leftJoin( 'flaggedpages', null, 'fp_page_id=page_id' )
 			// Reviewable pages only
-			->where( [ 'page_namespace' => $this->namespace ] );
+			->where( [ 'page_namespace' => $this->namespace, 'fp_page_id' => null ] );
 		$groupBy = [ 'page_namespace', 'page_title', 'page_len', 'page_id' ];
 
-		// Filter by level
-		if ( $this->level == 1 ) {
-			$qb->andWhere(
-				$this->mDb->expr( 'fp_page_id', '=', null )->or( 'fp_quality', '=', 0 )
-			);
-		} else {
-			$qb->andWhere( [ 'fp_page_id' => null ] );
-		}
 		if ( !$this->showredirs ) {
 			$qb->andWhere( [ 'page_is_redirect' => 0 ] );
 		}
@@ -153,15 +140,9 @@ class UnreviewedPagesPager extends AlphabeticPager {
 		$fields = [ 'page_namespace', 'page_title', 'page_len', 'page_id',
 			'qc_value', 'creation' => 'MIN(rev_timestamp)' ];
 		# Re-join on flaggedpages to double-check since things
-		# could have changed since the cache date. Also, use
-		# the proper cache for this level.
-		if ( $this->level == 1 ) {
-			$conds['qc_type'] = 'fr_unreviewedpages_q';
-			$conds[] = $this->mDb->expr( 'fp_page_id', '=', null )->or( 'fp_quality', '<', 1 );
-		} else {
-			$conds['qc_type'] = 'fr_unreviewedpages';
-			$conds['fp_page_id'] = null;
-		}
+		# could have changed since the cache date.
+		$conds['qc_type'] = 'fr_unreviewedpages';
+		$conds['fp_page_id'] = null;
 		# Reviewable pages only
 		$conds['qc_namespace'] = $this->namespace;
 		# No redirects

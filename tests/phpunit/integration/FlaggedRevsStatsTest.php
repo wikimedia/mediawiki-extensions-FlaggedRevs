@@ -106,13 +106,8 @@ class FlaggedRevsStatsTest extends MediaWikiIntegrationTestCase {
 		$stats = FlaggedRevsStats::getStats();
 
 		$this->assertSame( 1, $stats['reviewLag-anon-sampleSize'] );
-		$this->assertSame( 2, $stats['reviewLag-user-sampleSize'] );
-
 		$this->assertSame( 900, $stats['reviewLag-anon-median'] );
-		$this->assertSame( 2700, $stats['reviewLag-user-median'] );
-
 		$this->assertSame( 900, $stats['reviewLag-anon-average'] );
-		$this->assertSame( 2250, $stats['reviewLag-user-average'] );
 	}
 
 	public function testShouldComputeStatisticsWhenTempUsersEnabled(): void {
@@ -123,12 +118,7 @@ class FlaggedRevsStatsTest extends MediaWikiIntegrationTestCase {
 		$stats = FlaggedRevsStats::getStats();
 
 		$this->assertSame( 2, $stats['reviewLag-anon-sampleSize'] );
-		$this->assertSame( 1, $stats['reviewLag-user-sampleSize'] );
-
 		$this->assertSame( 2700, $stats['reviewLag-anon-median'] );
-		$this->assertSame( 1800, $stats['reviewLag-user-median'] );
-
 		$this->assertSame( 1800, $stats['reviewLag-anon-average'] );
-		$this->assertSame( 1800, $stats['reviewLag-user-average'] );
 	}
 }

@@ -99,7 +99,6 @@ class PendingChangesPager extends TablePager {
 			'rev_len',
 			'page_latest',
 			'stable' => 'fp_stable',
-			'quality' => 'fp_quality',
 			'pending_since' => 'fp_pending_since'
 		];
 		$conds = [ $this->mDb->expr( 'fp_pending_since', '!=', null ) ];
@@ -169,16 +168,11 @@ class PendingChangesPager extends TablePager {
 					[ 'fpc_expiry' => $this->mDb->timestamp() ] ) . ' OR fpc_expiry = "infinity"'
 			);
 		}
-		# Set sorting options
-		$sortField = $this->getRequest()->getVal( 'sort', 'fp_pending_since' );
-		$sortOrder = $this->getRequest()->getVal( 'asc' ) ? 'ASC' : 'DESC';
-		$options = [ 'ORDER BY' => "$sortField $sortOrder" ];
 		# Return query information
 		return [
 			'tables' => $tables,
 			'fields' => $fields,
 			'conds' => $conds,
-			'options' => $options,
 			'join_conds' => $joinConds,
 		];
 	}
