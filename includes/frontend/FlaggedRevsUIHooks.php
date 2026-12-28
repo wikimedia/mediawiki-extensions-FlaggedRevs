@@ -18,7 +18,6 @@ use MediaWiki\Hook\ProtectionFormAddFormFieldsHook;
 use MediaWiki\Hook\TitleGetEditNoticesHook;
 use MediaWiki\Html\Html;
 use MediaWiki\Linker\LinkRenderer;
-use MediaWiki\Linker\LinksMigration;
 use MediaWiki\Logging\LogEventsList;
 use MediaWiki\Logging\LogPage;
 use MediaWiki\Output\Hook\BeforePageDisplayHook;
@@ -42,7 +41,6 @@ use MediaWiki\SpecialPage\Hook\ChangesListSpecialPageStructuredFiltersHook;
 use MediaWiki\SpecialPage\Hook\SpecialPage_initListHook;
 use MediaWiki\SpecialPage\SpecialPage;
 use MediaWiki\SpecialPage\SpecialPageFactory;
-use MediaWiki\Specials\Hook\ContribsPager__getQueryInfoHook;
 use MediaWiki\Specials\Hook\ContributionsLineEndingHook;
 use MediaWiki\Specials\Hook\SpecialNewpagesConditionsHook;
 use MediaWiki\Specials\Hook\SpecialNewPagesFiltersHook;
@@ -67,7 +65,6 @@ class FlaggedRevsUIHooks implements
 	ChangesListInsertArticleLinkHook,
 	ChangesListSpecialPageQueryHook,
 	ChangesListSpecialPageStructuredFiltersHook,
-	ContribsPager__getQueryInfoHook,
 	ContributionsLineEndingHook,
 	DifferenceEngineViewHeaderHook,
 	EditPageBeforeEditButtonsHook,
@@ -95,7 +92,6 @@ class FlaggedRevsUIHooks implements
 		private readonly ActorStore $actorStore,
 		private readonly IConnectionProvider $dbProvider,
 		private readonly LinkRenderer $linkRenderer,
-		private readonly LinksMigration $linksMigration,
 		private readonly WANObjectCache $cache,
 		private readonly PermissionManager $permissionManager,
 		private readonly ReadOnlyMode $readOnlyMode,
@@ -608,27 +604,6 @@ class FlaggedRevsUIHooks implements
 				"WHERE log_type = 'review' AND ls_field = 'rev_id' " .
 				"AND ls_value = $revIdAsString AND (log_deleted & $bit) != 0)";
 		}
-	}
-
-	/**
-	 * @inheritDoc
-	 */
-	public function onContribsPager__getQueryInfo( $pager, &$queryInfo ) {
-		global $wgFlaggedRevsProtection;
-
-		if ( $wgFlaggedRevsProtection ) {
-			return;
-		}
-
-		# Highlight flaggedrevs
-		$queryInfo['tables'][] = 'flaggedrevs';
-		$queryInfo['fields'][] = 'fr_rev_id';
-		$queryInfo['join_conds']['flaggedrevs'] = [ 'LEFT JOIN', "fr_rev_id = rev_id" ];
-		# Highlight unchecked content
-		$queryInfo['tables'][] = 'flaggedpages';
-		$queryInfo['fields'][] = 'fp_stable';
-		$queryInfo['fields'][] = 'fp_pending_since';
-		$queryInfo['join_conds']['flaggedpages'] = [ 'LEFT JOIN', "fp_page_id = rev_page" ];
 	}
 
 	/**
@@ -1230,26 +1205,9 @@ class FlaggedRevsUIHooks implements
 		if ( !$context->getTitle()->exists() ) {
 			return;
 		}
-		$dbr = $this->dbProvider->getReplicaDatabase();
-
-		[ $nsField, $titleField ] = $this->linksMigration->getTitleFields( 'templatelinks' );
-		$queryInfo = $this->linksMigration->getQueryInfo( 'templatelinks' );
-		// Keep it in sync with FlaggedRevision::findPendingTemplateChanges()
-		$ret = $dbr->newSelectQueryBuilder()
-			->select( [ $nsField, $titleField ] )
-			->tables( $queryInfo['tables'] )
-			->leftJoin( 'page', null, [ "page_namespace = $nsField", "page_title = $titleField" ] )
-			->join( 'flaggedpages', null, 'fp_page_id = page_id' )
-			->where( [
-				'tl_from' => $context->getTitle()->getArticleID(),
-				$dbr->expr( 'fp_pending_since', '!=', null )->or( 'fp_stable', '=', null ),
-			] )
-			->joinConds( $queryInfo['joins'] )
-			->caller( __METHOD__ )
-			->fetchResultSet();
 		$titles = [];
-		foreach ( $ret as $row ) {
-			$titleValue = new TitleValue( (int)$row->$nsField, $row->$titleField );
+		foreach ( FlaggedRevision::fetchPendingTemplates( $context->getTitle()->getArticleID() ) as $row ) {
+			$titleValue = new TitleValue( (int)$row->page_namespace, $row->page_title );
 			$titles[] = $this->linkRenderer->makeLink( $titleValue );
 		}
 		if ( $titles ) {

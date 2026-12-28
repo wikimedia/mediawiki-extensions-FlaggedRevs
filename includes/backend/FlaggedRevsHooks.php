@@ -373,16 +373,7 @@ class FlaggedRevsHooks implements
 			# Get autoreview restriction settings...
 			$fa = FlaggableWikiPage::getTitleInstance( $title );
 			$config = $fa->getStabilitySettings();
-			# Convert Sysop -> protect
-			$right = $config['autoreview'];
-			if ( $right === 'sysop' ) {
-				// Backwards compatibility, rewrite sysop -> editprotected
-				$right = 'editprotected';
-			}
-			if ( $right === 'autoconfirmed' ) {
-				// Backwards compatibility, rewrite autoconfirmed -> editsemiprotected
-				$right = 'editsemiprotected';
-			}
+			$right = FlaggedRevs::getRightForRestrictionLevel( $config['autoreview'] ?? '' );
 			# Check if the user has the required right, if any
 			if ( $right != '' && !$this->permissionManager->userHasRight( $user, $right ) ) {
 				$result = false;
@@ -391,15 +382,8 @@ class FlaggedRevsHooks implements
 			# Respect page protection to handle cases of "review wars".
 			# If a page is restricted from editing such that a user cannot
 			# edit it, then said user should not be able to review it.
-			foreach ( $this->restrictionStore->getRestrictions( $title, 'edit' ) as $right ) {
-				if ( $right === 'sysop' ) {
-					// Backwards compatibility, rewrite sysop -> editprotected
-					$right = 'editprotected';
-				}
-				if ( $right === 'autoconfirmed' ) {
-					// Backwards compatibility, rewrite autoconfirmed -> editsemiprotected
-					$right = 'editsemiprotected';
-				}
+			foreach ( $this->restrictionStore->getRestrictions( $title, 'edit' ) as $level ) {
+				$right = FlaggedRevs::getRightForRestrictionLevel( $level );
 				if ( $right != '' && !$this->permissionManager->userHasRight( $user, $right ) ) {
 					$result = false;
 					return false;

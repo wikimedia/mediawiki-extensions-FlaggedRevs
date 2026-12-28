@@ -65,7 +65,6 @@ class FlaggedRevsUIHooksTest extends MediaWikiIntegrationTestCase {
 			$this->getServiceContainer()->getActorStore(),
 			$this->getServiceContainer()->getConnectionProvider(),
 			$this->getServiceContainer()->getLinkRenderer(),
-			$this->getServiceContainer()->getLinksMigration(),
 			$this->getServiceContainer()->getMainWANObjectCache(),
 			$this->getServiceContainer()->getPermissionManager(),
 			$this->getServiceContainer()->getReadOnlyMode(),

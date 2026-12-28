@@ -217,22 +217,21 @@ class FlaggedRevs {
 		if ( !in_array( $right, self::getRestrictionLevels() ) ) {
 			return false; // invalid restriction level
 		}
-		$pm = MediaWikiServices::getInstance()->getPermissionManager();
 		# Don't let them choose levels above their own rights
-		if ( $right == 'sysop' ) {
-			// special case, rewrite sysop to editprotected
-			if ( !$pm->userHasRight( $user, 'editprotected' ) ) {
-				return false;
-			}
-		} elseif ( $right == 'autoconfirmed' ) {
-			// special case, rewrite autoconfirmed to editsemiprotected
-			if ( !$pm->userHasRight( $user, 'editsemiprotected' ) ) {
-				return false;
-			}
-		} elseif ( !$pm->userHasRight( $user, $right ) ) {
-			return false;
-		}
-		return true;
+		return MediaWikiServices::getInstance()->getPermissionManager()
+			->userHasRight( $user, self::getRightForRestrictionLevel( $right ) );
+	}
+
+	/**
+	 * Get the user right that a restriction level requires
+	 */
+	public static function getRightForRestrictionLevel( string $level ): string {
+		// Backwards compatibility, same as in core's PermissionManager
+		return match ( $level ) {
+			'sysop' => 'editprotected',
+			'autoconfirmed' => 'editsemiprotected',
+			default => $level,
+		};
 	}
 
 	# ################ Parsing functions #################

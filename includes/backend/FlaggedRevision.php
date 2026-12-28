@@ -6,6 +6,7 @@ use MediaWiki\Revision\RevisionRecord;
 use MediaWiki\Title\Title;
 use MediaWiki\User\UserIdentity;
 use Wikimedia\Rdbms\IDBAccessObject;
+use Wikimedia\Rdbms\IResultWrapper;
 use Wikimedia\Rdbms\SelectQueryBuilder;
 
 /**
@@ -413,36 +414,36 @@ class FlaggedRevision {
 	}
 
 	/**
-	 * Fetch pending template changes for this reviewed page version.
-	 * For each template, the "version used" (for stable parsing) is:
-	 *    (a) (the latest rev) if FR_INCLUDES_CURRENT. Might be non-existing.
-	 *    (b) newest( stable rev, rev at time of review ) if FR_INCLUDES_STABLE
-	 *
-	 * @return bool
+	 * Whether this page uses templates with pending changes.
+	 * Always false if the latest version of templates is used (FR_INCLUDES_CURRENT).
 	 */
-	public function findPendingTemplateChanges() {
-		if ( FlaggedRevs::inclusionSetting() == FR_INCLUDES_CURRENT ) {
-			return false; // short-circuit
-		}
+	public function findPendingTemplateChanges(): bool {
+		return FlaggedRevs::inclusionSetting() != FR_INCLUDES_CURRENT &&
+			self::fetchPendingTemplates( $this->getPage() )->count() > 0;
+	}
+
+	/**
+	 * Get the templates with pending changes that a page uses
+	 * @return IResultWrapper Rows with page_namespace and page_title
+	 */
+	public static function fetchPendingTemplates( int $pageId ): IResultWrapper {
 		$dbr = MediaWikiServices::getInstance()->getConnectionProvider()->getReplicaDatabase();
 
 		$linksMigration = MediaWikiServices::getInstance()->getLinksMigration();
 		[ $nsField, $titleField ] = $linksMigration->getTitleFields( 'templatelinks' );
 		$queryInfo = $linksMigration->getQueryInfo( 'templatelinks' );
-		$ret = $dbr->newSelectQueryBuilder()
-			->select( [ $nsField, $titleField ] )
+		return $dbr->newSelectQueryBuilder()
+			->select( [ 'page_namespace', 'page_title' ] )
 			->tables( $queryInfo['tables'] )
 			->leftJoin( 'page', null, [ "page_namespace = $nsField", "page_title = $titleField" ] )
 			->join( 'flaggedpages', null, 'fp_page_id = page_id' )
 			->where( [
-				'tl_from' => $this->getPage(),
-				# Only get templates with stable or "review time" versions.
+				'tl_from' => $pageId,
 				$dbr->expr( 'fp_pending_since', '!=', null )->or( 'fp_stable', '=', null ),
-			] ) // current version templates
+			] )
 			->joinConds( $queryInfo['joins'] )
 			->caller( __METHOD__ )
 			->fetchResultSet();
-		return (bool)$ret->count();
 	}
 
 	/**

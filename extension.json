@@ -335,10 +335,7 @@
 		"ChangesListInsertArticleLink": "ui",
 		"ChangesListSpecialPageQuery": "ui",
 		"ChangesListSpecialPageStructuredFilters": "ui",
-		"ContribsPager::getQueryInfo": [
-			"ui",
-			"contributions"
-		],
+		"ContribsPager::getQueryInfo": "contributions",
 		"ContributionsLineEnding": "ui",
 		"DeleteAccount": "usermerge",
 		"DifferenceEngineViewHeader": "ui",
@@ -433,7 +430,6 @@
 				"ActorStore",
 				"ConnectionProvider",
 				"LinkRenderer",
-				"LinksMigration",
 				"MainWANObjectCache",
 				"PermissionManager",
 				"ReadOnlyMode",

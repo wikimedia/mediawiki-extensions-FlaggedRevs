@@ -30,14 +30,17 @@ class FlaggedRevsContributionsHooks implements
 			return;
 		}
 
-		if ( $pager->getContext()->getRequest()->getBool( 'flaggedrevs-only-pending' ) ) {
-			// only add the flaggedpages table if not already done by
-			// FlaggedRevsUIHooks::addToContribsQuery
-			if ( !in_array( 'flaggedrevs', $queryInfo['tables'] ) ) {
-				$queryInfo['tables'][] = 'flaggedpages';
-				$queryInfo['join_conds']['flaggedpages'] = [ 'LEFT JOIN', "fp_page_id = rev_page" ];
-			}
+		// Highlight reviewed revisions, see FlaggedRevsUIHooks::onContributionsLineEnding()
+		$queryInfo['tables'][] = 'flaggedrevs';
+		$queryInfo['fields'][] = 'fr_rev_id';
+		$queryInfo['join_conds']['flaggedrevs'] = [ 'LEFT JOIN', "fr_rev_id = rev_id" ];
+		// Highlight unchecked content
+		$queryInfo['tables'][] = 'flaggedpages';
+		$queryInfo['fields'][] = 'fp_stable';
+		$queryInfo['fields'][] = 'fp_pending_since';
+		$queryInfo['join_conds']['flaggedpages'] = [ 'LEFT JOIN', "fp_page_id = rev_page" ];
 
+		if ( $pager->getContext()->getRequest()->getBool( 'flaggedrevs-only-pending' ) ) {
 			$dbr = $pager->getDatabase();
 			// filter down to pending changes only
 			$queryInfo['conds'][] = $dbr->orExpr( [
