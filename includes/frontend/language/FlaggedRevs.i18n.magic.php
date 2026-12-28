@@ -6,6 +6,5 @@
 $magicWords = [];
 
 $magicWords['en'] = [
-	'pagesusingpendingchanges' => [ 0, 'pagesusingpendingchanges' ],
 	'pendingchangelevel' => [ 0, 'pendingchangelevel' ],
 ];

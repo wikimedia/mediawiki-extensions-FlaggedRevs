@@ -43,7 +43,6 @@ function postSubmitRevisionReview( form, respObj ) {
 	const asubmit = document.querySelector( '#mw-fr-submit-accept' ); // ACCEPT
 	const usubmit = document.querySelector( '#mw-fr-submit-unaccept' ); // UNACCEPT
 	const rsubmit = document.querySelector( '#mw-fr-submit-reject' ); // REJECT
-	const $diffNotice = $( '#mw-fr-difftostable' );
 	// FlaggedRevs rating box
 	const $tagBox = $( '#mw-fr-revision-tag' );
 	// Diff parameters
@@ -86,8 +85,6 @@ function postSubmitRevisionReview( form, respObj ) {
 		$tagBox.css( 'display', 'none' );
 		// (c) Update diff-related items...
 		if ( $diffUIParams.length ) {
-			// Hide "review this" box on diffs
-			$diffNotice.hide();
 			// Update the contents of the mw-fr-diff-headeritems div
 			const oldId = $diffUIParams.find( 'input' ).eq( 0 ).val();
 			const newId = $diffUIParams.find( 'input' ).eq( 1 ).val();

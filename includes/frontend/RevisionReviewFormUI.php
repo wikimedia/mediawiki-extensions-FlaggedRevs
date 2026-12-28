@@ -21,7 +21,6 @@ class RevisionReviewFormUI {
 	/** A notice inside the review box at the top (HTML) */
 	private string $topNotice = '';
 	/** A notice inside the review box at the bottom (HTML) */
-	private string $bottomNotice = '';
 	private ?RevisionRecord $refRevRecord = null;
 
 	/**
@@ -52,14 +51,6 @@ class RevisionReviewFormUI {
 	 */
 	public function setTopNotice( string $notice ): void {
 		$this->topNotice = $notice;
-	}
-
-	/**
-	 * Add on a notice inside the review box at the bottom
-	 * @param string $notice HTML to show
-	 */
-	public function setBottomNotice( string $notice ): void {
-		$this->bottomNotice = $notice;
 	}
 
 	/**
@@ -158,9 +149,6 @@ class RevisionReviewFormUI {
 
 		# End rating controls
 		$form .= Html::closeElement( 'p' ) . "\n";
-
-		# Show explanatory text
-		$form .= $this->bottomNotice;
 
 		# Hidden params
 		$form .= Html::hidden( 'title', $reviewTitle->getPrefixedText() ) . "\n";

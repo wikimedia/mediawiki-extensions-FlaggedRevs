@@ -1,11 +1,8 @@
 <?php
 
-use MediaWiki\Content\TextContent;
 use MediaWiki\Logger\LoggerFactory;
 use MediaWiki\MediaWikiServices;
-use MediaWiki\Revision\RevisionAccessException;
 use MediaWiki\Revision\RevisionRecord;
-use MediaWiki\Revision\SlotRecord;
 use MediaWiki\Title\Title;
 use MediaWiki\User\UserIdentity;
 use Wikimedia\Rdbms\IDBAccessObject;
@@ -352,20 +349,6 @@ class FlaggedRevision {
 	 */
 	public function getRevisionRecord() {
 		return $this->mRevRecord;
-	}
-
-	/**
-	 * Get text of the corresponding revision
-	 * Note: here for convenience
-	 * @return string|null Revision text, if available
-	 */
-	public function getRevText() {
-		try {
-			$content = $this->mRevRecord->getContent( SlotRecord::MAIN );
-		} catch ( RevisionAccessException ) {
-			return '';
-		}
-		return ( $content instanceof TextContent ) ? $content->getText() : null;
 	}
 
 	/**

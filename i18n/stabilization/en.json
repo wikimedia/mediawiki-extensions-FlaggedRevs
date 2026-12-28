@@ -6,7 +6,6 @@
 	"stabilization": "Page stabilization",
 	"stabilization-text": "'''Change the settings below to adjust how the stable version of [[:$1|$1]] is selected and displayed.'''",
 	"stabilization-perm": "Your account does not have permission to change the stable version configuration.\nHere are the current settings for [[:$1|$1]]:",
-	"stabilization-page": "Page name:",
 	"stabilization-leg": "Confirm stable version settings",
 	"stabilization-def": "Revision displayed on default page view",
 	"stabilization-def1": "The stable version; if not present, then the latest revision",

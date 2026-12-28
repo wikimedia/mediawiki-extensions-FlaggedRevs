@@ -1,6 +1,5 @@
 <?php
 
-use MediaWiki\Content\TextContent;
 use MediaWiki\Revision\RevisionRecord;
 use MediaWiki\Title\TitleValue;
 
@@ -19,8 +18,6 @@ class FlaggedRevisionTest extends MediaWikiIntegrationTestCase {
 
 	public function testConstructorAndTrivialGetters() {
 		$revRecord = $this->createMock( RevisionRecord::class );
-		$revRecord->method( 'getContent' )
-			->willReturn( new TextContent( __FUNCTION__ ) );
 		$revRecord->method( 'getPageAsLinkTarget' )
 			->willReturn( new TitleValue( NS_MAIN, __FUNCTION__ ) );
 		$revRecord->method( 'getTimestamp' )
@@ -39,7 +36,6 @@ class FlaggedRevisionTest extends MediaWikiIntegrationTestCase {
 		$this->assertSame( '20221231000000', $frev->getTimestamp() );
 		$this->assertSame( '19990101000000', $frev->getRevTimestamp() );
 		$this->assertSame( $revRecord, $frev->getRevisionRecord() );
-		$this->assertSame( __FUNCTION__, $frev->getRevText() );
 		$this->assertSame( [ 'example' => 0, 'a' => 2 ], $frev->getTags() );
 		$this->assertSame( 0, $frev->getTag() );
 	}
