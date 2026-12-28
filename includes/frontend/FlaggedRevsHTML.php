@@ -218,20 +218,18 @@ class FlaggedRevsHTML {
 	 * Generates a review box using a table using FlaggedRevsHTML::addTagRatings()
 	 *
 	 * @param IContextSource $context
-	 * @param FlaggedRevision|null $frev the reviewed version
-	 * @param int $revisionId the revision ID
+	 * @param FlaggedRevision|null $frev the stable version, null if the page is unreviewed
 	 * @param int $revsSince revisions since review
-	 * @param string $type (stable/draft/oldstable)
-	 * @param bool $synced does stable=current and this is one of them?
+	 * @param string $type Version that is shown if there is a stable version (stable/draft)
+	 * @param bool $synced is the stable version the same as the draft?
 	 *
 	 * @return string
 	 */
 	public static function reviewDialog(
 		IContextSource $context,
 		?FlaggedRevision $frev,
-		int $revisionId,
-		int $revsSince,
-		string $type = 'oldstable',
+		int $revsSince = 0,
+		string $type = 'stable',
 		bool $synced = false
 	): string {
 		$href = '';
@@ -250,19 +248,16 @@ class FlaggedRevsHTML {
 			$flags = $frev->getTags();
 			$time = $lang->date( $frev->getTimestamp(), true );
 
-			$subtitleMessageKey = ( $type === 'stable' || $synced )
+			$subtitleMessageKey = $type === 'stable'
 				? 'revreview-basic-title' // This is a checked version of this page
 				: 'revreview-draft-title'; // Pending changes are displayed on this page
 
 			$subtitle = $context->msg( $subtitleMessageKey )->text();
 
 			// Construct some tagging
-			if ( $synced && ( $type == 'stable' || $type == 'draft' ) ) {
+			if ( $synced ) {
 				$msg = 'revreview-basic-same';
 				$html = $context->msg( $msg, $frev->getRevId(), $time )->numParams( $revsSince )->parse();
-			} elseif ( $type == 'oldstable' ) {
-				$msg = 'revreview-basic-old';
-				$html = $context->msg( $msg, $frev->getRevId(), $time )->parse();
 			} else {
 				$msg = $type === 'stable' ? 'revreview-basic' : 'revreview-newest-basic';
 				$msg .= !$revsSince ? '-i' : '';
@@ -273,14 +268,14 @@ class FlaggedRevsHTML {
 			if ( $flags && !FlaggedRevs::binaryFlagging() ) {
 				if ( $skin->getSkinName() !== 'minerva' ) {
 					// Don't show the ratings on draft views
-					if ( $type == 'stable' || $type == 'oldstable' ) {
+					if ( $type === 'stable' ) {
 						$html .= '<p>' . self::addTagRatings( $flags ) . '</p>';
 					}
 				}
 			}
 
 			$title = $frev->getTitle();
-			$href = $title->getFullURL( [ 'diff' => 'cur', 'oldid' => $revisionId ] );
+			$href = $title->getFullURL( [ 'diff' => 'cur', 'oldid' => $frev->getRevId() ] );
 		}
 
 		if ( $skin && $skin->getSkinName() === 'minerva' ) {

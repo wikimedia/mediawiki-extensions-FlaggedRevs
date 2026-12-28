@@ -43,15 +43,6 @@ class FlaggablePageView extends ContextSource {
 	private string $reviewNotice = '';
 	private string $diffNoticeBox = '';
 	private ?RevisionRecord $reviewFormRevRecord = null;
-	/**
-	 * The stable revision.
-	 */
-	private ?FlaggedRevision $srev = null;
-
-	/**
-	 * The flagged revision being viewed.
-	 */
-	private ?FlaggedRevision $frev = null;
 	private FlaggedRevsParserCacheFactory $flaggedRevsParserCacheFactory;
 
 	/**
@@ -223,27 +214,16 @@ class FlaggablePageView extends ContextSource {
 	 *
 	 * This indicator helps users quickly identify whether the current revision is stable, a draft,
 	 * or unchecked. The indicator is displayed using an appropriate icon and message at the top
-	 * of the page, near the title.
+	 * of the page, near the title. Only used by the simple UI.
 	 *
-	 * @return void
+	 * @param string $requestedRevision One of the values of {@see determineRequestedRevision}
 	 */
-	public function addStatusIndicator(): void {
+	private function addStatusIndicator( string $requestedRevision ): void {
 		if ( $this->getSkin()->getSkinName() === 'minerva' ) {
 			return;
 		}
 
-		if ( !$this->article->isReviewable() ) {
-			return;
-		}
-
-		// Determine the requested revision type
-		$requestedRevision = $this->determineRequestedRevision();
-
-		// Determine the message key, icon class, and indicator ID based on the requested revision type
-		$statusMessageKey = '';
-		$iconClass = '';
-		$indicatorId = 'mw-fr-revision-toggle'; // Default ID for the indicator
-
+		// Determine the message key and icon class based on the requested revision type
 		switch ( $requestedRevision ) {
 			case 'stable':
 				$statusMessageKey = 'revreview-quick-basic-same-title';
@@ -254,32 +234,21 @@ class FlaggablePageView extends ContextSource {
 				$iconClass = 'cdx-fr-css-icon-review--status--pending';
 				break;
 			case 'unreviewed':
-				$statusMessageKey = $this->useSimpleUI() ? 'revreview-quick-none' : 'revreview-noflagged';
+			default:
+				$statusMessageKey = 'revreview-quick-none';
 				$iconClass = 'cdx-fr-css-icon-review--status--unchecked';
 				break;
-			case 'invalid':
-			case 'old':
-				break;
 		}
 
-		// Only proceed if a valid status message key was determined
-		if ( $statusMessageKey ) {
-			// Prepare the attributes for the indicator element
-			$attributes = [
+		$indicatorHtml = Html::rawElement(
+			'div',
+			[
 				'class' => 'mw-fr-review-status-indicator',
-				'id' => $indicatorId,
-			];
-
-			// Generate the HTML for the indicator
-			$indicatorHtml = Html::rawElement(
-				'div',
-				$attributes,
-				Html::element( 'span', [ 'class' => $iconClass ] ) . $this->msg( $statusMessageKey )->parse()
-			);
-
-			// Add the indicator to the output page
-			$this->out->setIndicators( [ 'indicator-fr-review-status' => $indicatorHtml ] );
-		}
+				'id' => 'mw-fr-revision-toggle',
+			],
+			Html::element( 'span', [ 'class' => $iconClass ] ) . $this->msg( $statusMessageKey )->parse()
+		);
+		$this->out->setIndicators( [ 'indicator-fr-review-status' => $indicatorHtml ] );
 	}
 
 	/**
@@ -316,6 +285,7 @@ class FlaggablePageView extends ContextSource {
 
 		// Determine the requested revision type
 		$requestedRevision = $this->determineRequestedRevision();
+		$srev = $this->article->getStableRev();
 
 		switch ( $requestedRevision ) {
 			// "Stable" means that a reviewed version of the page is being displayed. This can happen
@@ -323,7 +293,7 @@ class FlaggablePageView extends ContextSource {
 			// true and a non-reviewer is viewing a page with unreviewed edits. In the latter case,
 			// the unreviewed edits will be hidden and replaced with the "stable", reviewed version.
 			case 'stable':
-				$outputDone = $this->showStableVersion( $this->srev, $tag );
+				$outputDone = $this->showStableVersion( $srev, $tag );
 				$tagTypeClass = $this->article->stableVersionIsSynced() ? 'mw-fr-stable-synced' :
 					'mw-fr-stable-not-synced';
 				$useParserCache = false;
@@ -333,9 +303,8 @@ class FlaggablePageView extends ContextSource {
 			// edits are being displayed. If $wgFlaggedRevsOverride is set to true, unreviewed edits
 			// are only displayed to reviewers.
 			case 'draft':
-				$this->showDraftVersion( $this->srev, $tag );
-				$tagTypeClass = $this->article->stableVersionIsSynced() ? 'mw-fr-draft-synced' :
-					'mw-fr-draft-not-synced';
+				$this->showDraftVersion( $srev, $tag );
+				$tagTypeClass = 'mw-fr-draft-not-synced';
 				break;
 
 			// A new article that has never been reviewed. No revisions will be hidden regardless of
@@ -344,12 +313,11 @@ class FlaggablePageView extends ContextSource {
 			case 'unreviewed':
 			default:
 				$outputDone = $this->showUnreviewedVersion( $tag );
-				$tagTypeClass = $this->article->stableVersionIsSynced() ? 'mw-fr-stable-unreviewed' :
-					'mw-fr-stable-not-unreviewed';
+				$tagTypeClass = 'mw-fr-stable-unreviewed';
 				break;
 		}
 
-		$this->addTagNoticeIfApplicable( $tag, $tagTypeClass );
+		$this->addTagNoticeIfApplicable( $tag, $tagTypeClass, $requestedRevision );
 	}
 
 	/**
@@ -357,12 +325,15 @@ class FlaggablePageView extends ContextSource {
 	 *
 	 * @param string $tag The tag message.
 	 * @param string $tagTypeClass The CSS class for the tag type.
+	 * @param string $requestedRevision One of the values of {@see determineRequestedRevision}
 	 */
-	private function addTagNoticeIfApplicable( string $tag, string $tagTypeClass ): void {
+	private function addTagNoticeIfApplicable(
+		string $tag, string $tagTypeClass, string $requestedRevision
+	): void {
 		if ( $tag !== '' ) {
 			$notice = Html::openElement( 'div', [ 'id' => 'mw-fr-revision-messages' ] );
 			if ( $this->useSimpleUI() ) {
-				$this->addStatusIndicator();
+				$this->addStatusIndicator( $requestedRevision );
 				$notice .= $tag;
 			} else {
 				$cssClasses = "mw-fr-basic $tagTypeClass plainlinks noprint";
@@ -378,27 +349,20 @@ class FlaggablePageView extends ContextSource {
 	/**
 	 * Determines the type of revision requested based on the current request.
 	 *
-	 * This method determines whether to show a stable, old reviewed, draft, or unreviewed version of
-	 * the page. If no specific revision is requested, it falls back on the user's preferences and
-	 * site configuration to decide which version to show.
+	 * This method determines whether to show a stable, draft, or unreviewed version of the page. If
+	 * no specific revision is requested, it falls back on the user's preferences and site
+	 * configuration to decide which version to show.
 	 *
-	 * The method updates the stable and flagged revision properties (`$srev` and `$frev`) accordingly.
-	 *
-	 * @return string The type of revision requested: 'invalid', 'old', 'stable', 'draft', or 'unreviewed'.
+	 * @return string The type of revision requested:
+	 *  - 'unreviewed': there is no stable version
+	 *  - 'stable': the stable version was requested, or it is the same as the draft
+	 *  - 'draft': the draft was requested, and it differs from the stable version
 	 */
 	private function determineRequestedRevision(): string {
-		$this->srev = $this->article->getStableRev();
-		$this->frev = $this->srev;
-
-		// Determine whether to show the draft or unreviewed version
-		if ( $this->frev ) {
-			if ( $this->showingStable() || $this->article->stableVersionIsSynced() ) {
-				return 'stable';
-			}
-			return 'draft';
-		} else {
+		if ( !$this->article->getStableRev() ) {
 			return 'unreviewed';
 		}
+		return $this->showingStable() || $this->article->stableVersionIsSynced() ? 'stable' : 'draft';
 	}
 
 	/**
@@ -440,11 +404,10 @@ class FlaggablePageView extends ContextSource {
 	/**
 	 * Displays the draft version of a page.
 	 *
-	 * This method outputs the draft version of a page, which may differ from the stable version.
-	 * It adds a notice indicating that the page is pending review and optionally displays a diff
-	 * between the stable and draft versions. If the stable and draft versions are synchronized,
-	 * the method does not display a diff. It also adds a "your edit will pending" notice for users
-	 * who have made unreviewed edits, especially if the user lacks review rights.
+	 * This method is only used when the draft differs from the stable version. It adds a notice
+	 * indicating that the page is pending review and optionally displays a diff between the stable
+	 * and draft versions. It also adds a "your edit is pending" notice for users who have made
+	 * unreviewed edits, especially if the user lacks review rights.
 	 *
 	 * The method also adjusts the tag that is used for the review box/bar info.
 	 *
@@ -457,20 +420,14 @@ class FlaggablePageView extends ContextSource {
 		$request = $this->getRequest();
 		$reqUser = $this->getUser();
 		$time = $this->getLanguage()->date( $srev->getTimestamp(), true );
-		# Get stable version sync status
-		$synced = $this->article->stableVersionIsSynced();
-		if ( $synced ) { // draft == stable
-			$diffToggle = ''; // no diff to show
-		} else { // draft != stable
-			# The user may want the diff (via prefs)
-			$diffToggle = $this->getTopDiffToggle( $srev );
-			if ( $diffToggle != '' ) {
-				$diffToggle = " $diffToggle";
-			}
-			# Make sure there is always a notice bar when viewing the draft.
-			if ( $this->useSimpleUI() ) { // we already one for detailed UI
-				$this->setPendingNotice( $srev, $diffToggle );
-			}
+		# The user may want the diff (via prefs)
+		$diffToggle = $this->getTopDiffToggle( $srev );
+		if ( $diffToggle != '' ) {
+			$diffToggle = " $diffToggle";
+		}
+		# Make sure there is always a notice bar when viewing the draft.
+		if ( $this->useSimpleUI() ) { // we already one for detailed UI
+			$this->setPendingNotice( $srev, $diffToggle );
 		}
 		# Give a "your edit is pending" notice to newer users if
 		# an unreviewed edit was completed...
@@ -502,29 +459,16 @@ class FlaggablePageView extends ContextSource {
 				. Html::element( 'span', [ 'class' => 'cdx-message__icon' ] )
 				. Html::rawElement( 'div', [ 'class' => 'cdx-message__content' ], $pending )
 				. Html::closeElement( 'div' );
-		# Otherwise, construct some tagging info for non-printable outputs.
-		# Also, if low profile UI is enabled and the page is synced, skip the tag.
+		# Otherwise, construct some tagging info.
 		# Note: the "your edit is pending" notice has all this info, so we never add both.
-		} elseif ( !( $this->article->lowProfileUI() && $synced ) ) {
+		} else {
 			$revsSince = $this->article->getPendingRevCount();
 			// Simple icon-based UI
 			if ( $this->useSimpleUI() ) {
-				$revisionId = $srev->getRevId();
-				$tag .= FlaggedRevsHTML::reviewDialog(
-					$this,
-					$srev,
-					$revisionId,
-					$revsSince,
-					'draft',
-					$synced,
-				);
+				$tag .= FlaggedRevsHTML::reviewDialog( $this, $srev, $revsSince, 'draft' );
 			// Standard UI
 			} else {
-				if ( $synced ) {
-					$msg = 'revreview-basic-same';
-				} else {
-					$msg = !$revsSince ? 'revreview-newest-basic-i' : 'revreview-newest-basic';
-				}
+				$msg = !$revsSince ? 'revreview-newest-basic-i' : 'revreview-newest-basic';
 				$msgHTML = $this->msg( $msg, $srev->getRevId(), $time )
 					->numParams( $revsSince )->parse();
 				$tag .= $msgHTML . $diffToggle;
@@ -560,16 +504,7 @@ class FlaggablePageView extends ContextSource {
 			$revsSince = $this->article->getPendingRevCount();
 			// Simple icon-based UI
 			if ( $this->useSimpleUI() ) {
-				# For protection based configs, show lock only if it's not redundant.
-				$revisionId = $srev->getRevId();
-				$tag = FlaggedRevsHTML::reviewDialog(
-					$this,
-					$srev,
-					$revisionId,
-					$revsSince,
-					'stable',
-					$synced,
-				);
+				$tag = FlaggedRevsHTML::reviewDialog( $this, $srev, $revsSince, 'stable', $synced );
 			// Standard UI
 			} else {
 				if ( $synced ) {
@@ -684,8 +619,7 @@ class FlaggablePageView extends ContextSource {
 		$reqUser = $this->getUser();
 
 		if ( $this->useSimpleUI() ) {
-			$this->addStatusIndicator();
-			$tag = FlaggedRevsHTML::reviewDialog( $this, null, 0, 0, 'unreviewed' );
+			$tag = FlaggedRevsHTML::reviewDialog( $this, null );
 		} else {
 			$tag = $this->msg( 'revreview-noflagged' )->parse();
 		}
@@ -763,7 +697,6 @@ class FlaggablePageView extends ContextSource {
 			} else {
 				$multiNotice = '';
 			}
-			$this->isDiffFromStable = true; // alter default review form tags
 			// @phan-suppress-next-line SecurityCheck-DoubleEscaped multiNotice is used in a-tag
 			return FlaggedRevsHTML::diffToggle( $title, $srev->getRevId(), $latest, $multiNotice );
 		}
@@ -825,13 +758,10 @@ class FlaggablePageView extends ContextSource {
 				FlaggedRevsHTML::diffToggle( $this->article->getTitle(), $frev->getRevId(), $revId ) . '</p>';
 		}
 
-		$srev = $this->article->getStableRev();
-		$revsSince = $this->article->getPendingRevCount();
-
-		if ( $frev && $this->article->onlyTemplatesPending() && $revsSince === 0 && $srev ) {
-			$time = $this->getLanguage()->userTimeAndDate( $srev->getTimestamp(), $this->getUser() );
+		if ( $frev && $this->article->onlyTemplatesPending() && $this->article->getPendingRevCount() === 0 ) {
+			$time = $this->getLanguage()->userTimeAndDate( $frev->getTimestamp(), $reqUser );
 			$lines[] = '<p>' . $this->msg( 'revreview-newest-basic-i',
-					$srev->getRevId(), $time )->numParams( $revsSince )->parse() . '</p>';
+					$frev->getRevId(), $time )->numParams( 0 )->parse() . '</p>';
 		}
 
 		if ( $lines ) {
@@ -1072,7 +1002,6 @@ class FlaggablePageView extends ContextSource {
 	 * @param FlaggedRevision $srev
 	 */
 	private function addDraftTab( array &$views, FlaggedRevision $srev ): void {
-		$request = $this->getRequest();
 		$title = $this->article->getTitle(); // convenience
 		$tabs = [
 			'read' => [ // view stable
@@ -1087,8 +1016,8 @@ class FlaggablePageView extends ContextSource {
 			],
 		];
 		// Set tab selection CSS
-		if ( ( $this->isPageView() && $this->showingStable() ) || $request->getVal( 'stableid' ) ) {
-			// We are looking a the stable version or an old reviewed one
+		if ( $this->isPageView() && $this->showingStable() ) {
+			// We are looking at the stable version
 			$tabs['read']['class'] = 'selected';
 		} elseif ( $this->isPageViewOrDiff() ) {
 			$ts = null;
@@ -1323,37 +1252,18 @@ class FlaggablePageView extends ContextSource {
 	 */
 	private static function diffReviewMarkers(
 		FlaggableWikiPage $article,
-		?RevisionRecord $oldRevRecord,
-		?RevisionRecord $newRevRecord
+		RevisionRecord $oldRevRecord,
+		RevisionRecord $newRevRecord
 	): string {
-		$table = '';
 		$srev = $article->getStableRev();
-		# Diff between two revisions
-		if ( $oldRevRecord && $newRevRecord ) {
-			[ $msg, $class ] = self::getDiffRevMsgAndClass( $oldRevRecord, $srev );
-			$table .= "<table class='fr-diff-ratings'><tr>";
-			$table .= "<td style='text-align: center; width: 50%;'>";
+		$cells = '';
+		foreach ( [ $oldRevRecord, $newRevRecord ] as $revRecord ) {
+			[ $msg, $class ] = self::getDiffRevMsgAndClass( $revRecord, $srev );
 			// @todo i18n FIXME: Hard coded brackets
-			$table .= "<span class='$class'>[" .
-				wfMessage( $msg )->escaped() . "]</span>";
-
-			[ $msg, $class ] = self::getDiffRevMsgAndClass( $newRevRecord, $srev );
-			$table .= "</td><td style='text-align: center; width: 50%;'>";
-			// @todo i18n FIXME: Hard coded brackets
-			$table .= "<span class='$class'>[" .
-				wfMessage( $msg )->escaped() . "]</span>";
-
-			$table .= "</td></tr></table>\n";
-		# New page "diffs" - just one rev
-		} elseif ( $newRevRecord ) {
-			[ $msg, $class ] = self::getDiffRevMsgAndClass( $newRevRecord, $srev );
-			$table .= "<table class='fr-diff-ratings'>";
-			$table .= "<tr><td style='text-align: center;'><span class='$class'>";
-			// @todo i18n FIXME: Hard coded brackets
-			$table .= '[' . wfMessage( $msg )->escaped() . ']';
-			$table .= "</span></td></tr></table>\n";
+			$cells .= "<td style='text-align: center; width: 50%;'><span class='$class'>[" .
+				wfMessage( $msg )->escaped() . "]</span></td>";
 		}
-		return $table;
+		return "<table class='fr-diff-ratings'><tr>$cells</tr></table>\n";
 	}
 
 	/**
