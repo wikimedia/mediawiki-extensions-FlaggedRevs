@@ -425,10 +425,6 @@ class FlaggablePageView extends ContextSource {
 		if ( $diffToggle != '' ) {
 			$diffToggle = " $diffToggle";
 		}
-		# Make sure there is always a notice bar when viewing the draft.
-		if ( $this->useSimpleUI() ) { // we already one for detailed UI
-			$this->setPendingNotice( $srev, $diffToggle );
-		}
 		# Give a "your edit is pending" notice to newer users if
 		# an unreviewed edit was completed...
 		$pm = MediaWikiServices::getInstance()->getPermissionManager();
@@ -1080,24 +1076,6 @@ class FlaggablePageView extends ContextSource {
 	private function getOldIDFromRequest(): int {
 		$article = Article::newFromWikiPage( $this->article, RequestContext::getMain() );
 		return $article->getOldIDFromRequest();
-	}
-
-	/**
-	 * Adds a notice saying that this revision is pending review
-	 *
-	 * @param FlaggedRevision $srev The stable version
-	 * @param string $diffToggle either "" or " <diff toggle><diff div>"
-	 */
-	private function setPendingNotice( FlaggedRevision $srev, string $diffToggle = '' ): void {
-		$time = $this->getLanguage()->date( $srev->getTimestamp(), true );
-		$revsSince = $this->article->getPendingRevCount();
-		$msg = !$revsSince ? 'revreview-newest-basic-i' : 'revreview-newest-basic';
-		# Add bar msg to the top of the page...
-		$msgHTML = $this->msg( $msg, $srev->getRevId(), $time )->numParams( $revsSince )->parse();
-
-		if ( !$this->useSimpleUI() ) {
-			$this->reviewNotice .= FlaggedRevsHTML::addMessageBox( 'block', $msgHTML . $diffToggle );
-		}
 	}
 
 	/**
