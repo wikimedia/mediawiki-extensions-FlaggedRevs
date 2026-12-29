@@ -64,7 +64,6 @@
 	"apihelp-stabilize-example-general": "배포판이 기본으로 표시되도록 [[Test]]를 설정합니다.",
 	"apihelp-stabilize-example-protect": "[[Test]]에서 검토 보호를 제거",
 	"apierror-flaggedrevs-notreviewable": "지정된 문서는 검토가 불가능합니다.",
-	"apierror-flaggedrevs-notsamepage": "판들이 동일 문서에 속하지 않습니다.",
 	"apierror-flaggedrevs-pagedoesnotexist": "지정된 페이지가 존재하지 않습니다.",
 	"apierror-flaggedrevs-cantreview": "당신에게 해당 플래그를 설정하는데 필요한 권한이 없습니다.",
 	"apierror-flaggedrevs-toolow": "모든 플래그는 0으로 설정하거나, 아니면 아무것도 0으로 설정하지 않아야 합니다.",

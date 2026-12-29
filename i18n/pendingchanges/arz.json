@@ -15,7 +15,6 @@
 	"pendingchanges-days": "({{PLURAL:$1||يوم واحد|يومان|$1 أيام|$1 يومًا|$1 يوم}})",
 	"pendingchanges-recent": "أقل من ساعة",
 	"pendingchanges-category": "تصنيف:",
-	"pendingchanges-stable": "منظورة",
 	"pendingchanges-diff": "مراجعة",
 	"pendingchanges-size": "أقصى تغيير (بايت):",
 	"pendingchanges-unwatched": "مش مشوف"

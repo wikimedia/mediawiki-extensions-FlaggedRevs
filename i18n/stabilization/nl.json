@@ -11,7 +11,6 @@
 	"stabilization": "Paginastabilisatie",
 	"stabilization-text": "'''Wijzig de onderstaande instellingen om aan te passen hoe de gepubliceerde versie van [[:$1|$1]] geselecteerd en weergegeven wordt.'''",
 	"stabilization-perm": "U hebt geen rechten om de instellingen voor de gepubliceerde versie te wijzigen.\nDit zijn de huidige instellingen voor [[:$1|$1]]:",
-	"stabilization-page": "Paginanaam:",
 	"stabilization-leg": "Instellingen gepubliceerde versie bevestigen",
 	"stabilization-def": "Versie die standaard weergegeven wordt",
 	"stabilization-def1": "De weergegeven versie; als die er niet is, dan de laatste versie",

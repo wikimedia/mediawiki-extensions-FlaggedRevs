@@ -17,12 +17,10 @@
 	"unreviewedpages-legend": "Списак непроверених садржајних страница",
 	"unreviewedpages-category": "Категорија:",
 	"unreviewedpages-showhide-redirect": "$1 преусмерења",
-	"unreviewedpages-diff": "провери",
 	"unreviewedpages-unwatched": "(ненадзирано)",
 	"unreviewedpages-watched": "($1 {{PLURAL:$1|активан корисник надгледа|активних корисника надгледају}})",
 	"unreviewedpages-list": "На овој страници су наведене странице са садржајем које још ''нису'' [[{{MediaWiki:Validationpage}}|проверене]] до одређеног нивоа.",
 	"unreviewedpages-none": "Не постоји ниједна страница која се поклапа са овим критеријумима.",
-	"unreviewedpages-viewing": "(под провером)",
 	"unreviewedpages-hours": "($1 {{PLURAL:$1|сат|сата}})",
 	"unreviewedpages-days": "($1 {{PLURAL:$1|дан|дана}})",
 	"unreviewedpages-recent": "(мање од једног сата)"

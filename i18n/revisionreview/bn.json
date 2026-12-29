@@ -38,7 +38,6 @@
 	"revreview-main": "আপনাকে অবশ্যই কোনো একটি বিষয়বস্তু পাতা থেকে একটি নির্দিষ্ট সংশোধন পর্যালোচনা করার জন্য বাছাই করতে হবে।\n\n[[Special:Unreviewedpages|অপর্যালোচিত পাতাগুলির তালিকা]] দেখুন।",
 	"revreview-stable1": "আপনি এখন এই [{{fullurl:$1|stableid=$2}} পরীক্ষিত সংস্করণটি] দেখতে পারেন এবং এটি পাতাটির [{{fullurl:$1|stable=1}} স্থিতিশীল সংস্করণ] কিনা তা যাচাই করতে পারেন।",
 	"revreview-stable2": "আপনি এই পাতার [{{fullurl:$1|stable=1}} স্থিতিশীল সংস্করণটি] দেখতে পারেন।",
-	"revreview-submit": "জমা দিন",
 	"revreview-submitting": "জমা হচ্ছে …",
 	"revreview-submit-review": "সংশোধন গ্রহণ করুন",
 	"revreview-submit-unreview": "সংশোধন প্রত্যাখান করুন",

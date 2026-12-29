@@ -20,7 +20,6 @@
 	"stabilization": "頁面穩定化",
 	"stabilization-text": "'''變更以下設定來調整要如何挑選及顯示 [[:$1|$1]] 的穩定版本。'''",
 	"stabilization-perm": "您的帳號沒有權限變更穩定版本設定。\n以下為 [[:$1|$1]] 目前的設定：",
-	"stabilization-page": "頁面名稱：",
 	"stabilization-leg": "確認穩定版本設定",
 	"stabilization-def": "在預設頁面顯示修訂",
 	"stabilization-def1": "穩定的版本，若無有則顯示最新的修訂",

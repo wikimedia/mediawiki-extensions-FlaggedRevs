@@ -66,7 +66,6 @@
 	"apihelp-stabilize-example-general": "اضبط [[Test]] لعرض النسخة المستقرة بشكل افتراضي",
 	"apihelp-stabilize-example-protect": "إزالة الحماية من مراجعة من [[Test]]",
 	"apierror-flaggedrevs-notreviewable": "الصفحة المقدمة ليست قابلة للمراجعة.",
-	"apierror-flaggedrevs-notsamepage": "لا تنتمي المراجعات إلى نفس الصفحة.",
 	"apierror-flaggedrevs-pagedoesnotexist": "الصفحة المقدمة غير موجودة.",
 	"apierror-flaggedrevs-cantreview": "ليس لديك الصلاحيات اللازمة لتعيين الأعلام المحددة.",
 	"apierror-flaggedrevs-toolow": "يجب تعيين كل أو لا شيء من الأعلام إلى صفر.",

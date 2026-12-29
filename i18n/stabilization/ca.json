@@ -15,7 +15,6 @@
 	"stabilization": "Estabilització de la pàgina",
 	"stabilization-text": "'''Canvia els paràmetres a sota per a arreglar la manera de la qual [[:$1|$1]] és seleccionada i visualitzada.'''",
 	"stabilization-perm": "El compte no té permís per a canviar la configuració de la versió estable.\nVet aquí la configuració actual de  [[:$1|$1]]:",
-	"stabilization-page": "Nom de la pàgina:",
 	"stabilization-leg": "Confirma els paràmetres de la versió estable",
 	"stabilization-def": "Revisió visualitzada a la pàgina predeterminada.",
 	"stabilization-def1": "La versió estable; si no existeix, aleshores l'última revisió",

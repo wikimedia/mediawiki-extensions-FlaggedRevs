@@ -17,7 +17,6 @@
 	"stabilization": "Səhifənin stabilləşdirilməsi",
 	"stabilization-text": "[[:$1|$1]]  üçün yoxlanılmış versiyanın seçilib görüntülənməsini nizamlamaq üçün nizamlamaları dəyişin",
 	"stabilization-perm": "Hesabınızın stabil versiya konfiqurasiyasını dəyiştirmək icazəsi yoxdur.\n[[:$1|$1]] üçün mövcud parametrlər:",
-	"stabilization-page": "Səhifə adı:",
 	"stabilization-leg": "Stabil versiya parametrlərini təsdiqlə",
 	"stabilization-def": "Standart səhifə görünüşündə təftiş göstərilir",
 	"stabilization-def1": "Stabil versiya: əgər mövcud deyilsə, o zaman son təftişdədir",

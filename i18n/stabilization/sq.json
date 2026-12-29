@@ -8,7 +8,6 @@
 	},
 	"stabilization-tab": "vet",
 	"stabilization": "Stabilizimi i faqes",
-	"stabilization-page": "Emri i faqes:",
 	"stabilization-def2": "Versioni i tanishëm",
 	"stabilization-submit": "Konfirmo",
 	"stabilization-notexists": "Nuk ka faqe me emrin \"[[:$1|$1]]\".\nAsnjë konfigurim nuk është i mundshëm.",

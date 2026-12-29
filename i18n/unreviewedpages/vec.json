@@ -12,12 +12,10 @@
 	"unreviewedpages-legend": "Elenca le pagine non riesaminà",
 	"unreviewedpages-category": "Categoria:",
 	"unreviewedpages-showhide-redirect": "$1 rindirisamenti",
-	"unreviewedpages-diff": "esamina",
 	"unreviewedpages-unwatched": "(non osservà)",
 	"unreviewedpages-watched": "($1 {{PLURAL:$1|utente el|utenti i}} tien d'ocio sta pagina)",
 	"unreviewedpages-list": "Sta pàgina ƚa eƚenca ƚe pàgine che no ƚe xe stà gnancora [[{{MediaWiki:Validationpage}}|riexaminà]] fin al livèl indicà.",
 	"unreviewedpages-none": "Al momento no ghe xe pàjine che łe sodisfa sti criteri.",
-	"unreviewedpages-viewing": "(in corso de revision)",
 	"unreviewedpages-hours": "($1 {{PLURAL:$1|ora|ore}})",
 	"unreviewedpages-days": "($1 {{PLURAL:$1|dì}})",
 	"unreviewedpages-recent": "(manco de un'ora)"

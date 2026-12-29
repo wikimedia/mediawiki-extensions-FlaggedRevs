@@ -48,8 +48,6 @@
 	"revreview-draft-title": "මෙම පිටුවෙහි බලාපොරොත්තු වෙන වෙනස්කම් පෙන්වයි",
 	"revreview-submitedit": "වෙනස්කම් යොමන්න",
 	"revreview-submitedit-title": "ඔබේ වෙනස්කම් නිරීක්ෂණය සඳහා යොමන්න",
-	"revreview-quick-basic": "'''[[{{MediaWiki:Validationpage}}|පරික්ෂා කරන ලදී]]''' [[{{fullurl:{{FULLPAGENAMEE}}|oldid=$1&diff=cur}} බලාපොරොත්තුවන වෙනස්කම් නිරීක්ෂණය කරන්න]]",
-	"revreview-quick-basic-same": "'''[[{{MediaWiki:Validationpage}}|පරික්ෂා කරන ලදී]]'''",
 	"revreview-quick-none": "'''[[{{MediaWiki:Validationpage}}|පරික්ෂා නොකරන ලදී]]'''",
 	"revreview-basic-title": "මෙය මෙම පිටුවේ පරීක්ෂක අනුවාදයයි",
 	"right-movestable": "ස්ථාවර අනුවාද සහිත පිටු ගෙනයන්න",

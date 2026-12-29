@@ -31,7 +31,6 @@
 	"revreview-main": "Musíte vybrať konkrétnu verziu stránky s obsahom, aby ste ju mohli skontrolovať. \n\nPozri zoznam [[Special:Unreviewedpages|neskontrolovaných stránok]].",
 	"revreview-stable1": "Môžete zobraziť [{{fullurl:$1|stableid=$2}} túto označenú verziu] a pozrieť sa, či je mometálne [{{fullurl:$1|stable=1}} stabilnou verziou] tejto stránky.",
 	"revreview-stable2": "Môžete zobraziť [{{fullurl:$1|stable=1}} stabilnú verziu] tejto stránky.",
-	"revreview-submit": "Odoslať",
 	"revreview-submitting": "Odosiela sa...",
 	"revreview-submit-review": "Prijať revíziu",
 	"revreview-submit-unreview": "Neprijať revíziu",
@@ -44,7 +43,6 @@
 	"revreview-update": "Prosím, [[{{MediaWiki:Validationpage}}|posúďte]] všetky čakajúce zmeny ''(zobrazené nižšie)'' vykonané od stabilnej verzie.",
 	"revreview-update-edited": "<span class=\"flaggedrevs_important\">Vaše zmeny zatiaľ nie sú v stabilnej verzii.</span> \n\nProsím, skontrolujte všetky nižšie uvedené zmeny, aby sa vaše úpravy objavili v stabilnej verzii.",
 	"revreview-update-edited-prev": "<span class=\"flaggedrevs_important\">Vaše zmeny zatiaľ nie sú v stabilnej verzii. Existujú predchádzajúce zmeny čakajúce na kontrolu.</span> \n\nProsím, skontrolujte všetky nižšie uvedené zmeny, aby sa vaše úpravy objavili v stabilnej verzii.",
-	"revreview-update-includes": "Šablóny/súbory boli aktualizované (neskontrolované stránky sú vyznačené tučne):",
 	"revreview-tt-flag": "Prijať túto revíziu jej označením za „skontrolovanú“",
 	"revreview-tt-unflag": "Neprijať túto revíziu jej označením za „neskontrolovanú“",
 	"revreview-tt-reject": "Odmietnuť tieto zmeny zdrojového kódu ich vrátením"

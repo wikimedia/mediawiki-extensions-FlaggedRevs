@@ -69,7 +69,6 @@
 	"apihelp-stabilize-example-general": "Thiết lập [[Test]] để hiển thị phiên bản ổn định theo mặc định",
 	"apihelp-stabilize-example-protect": "Gỡ bỏ duyệt-khóa khỏi [[Test]]",
 	"apierror-flaggedrevs-notreviewable": "Trang đã cung cấp không thể duyệt.",
-	"apierror-flaggedrevs-notsamepage": "Phiên bản không thuộc về cùng trang.",
 	"apierror-flaggedrevs-pagedoesnotexist": "Trang đã cung cấp không tồn tại.",
 	"apierror-flaggedrevs-cantreview": "Bạn không có đủ quyền cần thiết để đặt trạng thái phê chuẩn đã thiết lập.",
 	"apierror-flaggedrevs-toolow": "Tất cả hoặc không có trạng thái phê chuẩn nào phải được đặt thành số không.",

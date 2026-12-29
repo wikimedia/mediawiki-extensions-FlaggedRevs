@@ -12,7 +12,6 @@
 	"revreview-reflag": "Бұл нұсқаны тексеру",
 	"revreview-log": "Мәндемесі:",
 	"revreview-main": "Сын беру үшін мағлұмат бетінің ерекше нұсқасын бөлектеуіңіз керек.\n\nСын берілмеген бет тізімі үшін [[{{ns:special}}:Unreviewedpages]] бетін қараңыз.",
-	"revreview-submit": "Сын жіберу",
 	"revreview-submit-review": "Нұсқаны қабылдау",
 	"revreview-submit-unreview": "Нұсқаны қабылдауды болдырмау",
 	"revreview-submit-reject": "Өзгерістерді қайтару",

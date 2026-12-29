@@ -68,7 +68,6 @@
 	"apihelp-stabilize-example-general": "[[Test]] instellen zodat standaard de stabiele versie wordt weergegeven",
 	"apihelp-stabilize-example-protect": "De beoordelingsbeveiliging van [[Test]] verwijderen",
 	"apierror-flaggedrevs-notreviewable": "De opgegeven pagina kan niet worden beoordeeld.",
-	"apierror-flaggedrevs-notsamepage": "De versies horen niet bij dezelfde pagina.",
 	"apierror-flaggedrevs-pagedoesnotexist": "De opgegeven pagina bestaat niet.",
 	"apierror-flaggedrevs-cantreview": "U beschikt niet over de benodigde rechten om de opgegeven markeringen in te stellen.",
 	"apierror-flaggedrevs-toolow": "Of alle, of geen van de markeringen moet(en) op nul worden gezet.",

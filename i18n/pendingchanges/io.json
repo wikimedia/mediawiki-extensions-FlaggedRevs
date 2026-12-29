@@ -10,6 +10,5 @@
 	"pendingchanges-days": "($1 {{PLURAL:$1|dio|dii}})",
 	"pendingchanges-recent": "(min kam 1 horo)",
 	"pendingchanges-category": "Kategorio:",
-	"pendingchanges-stable": "Stabila versiono esas ''default''",
 	"pendingchanges-size": "Maxima [grandeso di la] modifikuro (en bicoki*):"
 }

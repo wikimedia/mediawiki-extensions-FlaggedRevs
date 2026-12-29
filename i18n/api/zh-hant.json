@@ -64,7 +64,6 @@
 	"apihelp-stabilize-example-general": "設定 [[Test]] 來顯示按預設的穩定修訂",
 	"apihelp-stabilize-example-protect": "從 [[Test]] 移除審查保護",
 	"apierror-flaggedrevs-notreviewable": "提供的頁面無法審查。",
-	"apierror-flaggedrevs-notsamepage": "修訂不屬於同一個頁面。",
 	"apierror-flaggedrevs-pagedoesnotexist": "提供的頁面不存在。",
 	"apierror-flaggedrevs-cantreview": "您沒有所需的權限來設定指定標記。",
 	"apierror-flaggedrevs-toolow": "所有標記必須全部或都不要設為 0。",

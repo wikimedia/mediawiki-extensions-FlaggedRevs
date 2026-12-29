@@ -15,7 +15,6 @@
 	"pendingchanges-days": "($1 {{PLURAL:$1|రోజు|రోజులు}})",
 	"pendingchanges-recent": "(1 గంట లోపల)",
 	"pendingchanges-category": "వర్గం:",
-	"pendingchanges-stable": "నిలకడబరిచినది",
 	"pendingchanges-diff": "సమీక్షించండి",
 	"pendingchanges-size": "గరిష్ఠ మార్పు (బైట్లు):",
 	"pendingchanges-unwatched": "(వీక్షణలో లేనివి)"

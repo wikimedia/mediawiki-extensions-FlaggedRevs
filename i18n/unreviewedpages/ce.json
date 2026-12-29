@@ -9,12 +9,10 @@
 	"unreviewedpages-legend": "Талланза агӀонийн могӀам",
 	"unreviewedpages-category": "Категори:",
 	"unreviewedpages-showhide-redirect": "$1 дӀасахьажоргаш",
-	"unreviewedpages-diff": "хьажа",
 	"unreviewedpages-unwatched": "(терго йац)",
 	"unreviewedpages-watched": "($1 терго йеш жигара {{PLURAL:$1|декъашхо|декъашхой}})",
 	"unreviewedpages-list": "ХӀокху агӀонгахь гойту [[{{MediaWiki:Validationpage}}|мах ца хадина]] агӀонаш.",
 	"unreviewedpages-none": "Карарчу хенахь оцу билламашна жоп луш агӀонаш йац.",
-	"unreviewedpages-viewing": "(талламбеш йу)",
 	"unreviewedpages-hours": "($1 {{PLURAL:$1|сахьт}})",
 	"unreviewedpages-days": "($1 {{PLURAL:$1|де}})",
 	"unreviewedpages-recent": "(1 сахьт ца кхоччуш)"

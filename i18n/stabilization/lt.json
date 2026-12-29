@@ -6,7 +6,6 @@
 			"Nokeoo"
 		]
 	},
-	"stabilization-page": "Puslapio pavadinimas:",
 	"stabilization-restrict-none": "Jokių papildomų ribojimų",
 	"stabilization-submit": "Patvirtinti",
 	"stabilization-notexists": "Nėra puslapio pavadinimu „[[:$1|$1]]“.\nJokia konfigūracija negalima.",

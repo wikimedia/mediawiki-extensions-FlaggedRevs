@@ -8,7 +8,6 @@
 	"stabilization": "Sytekonfiguration",
 	"stabilization-text": "'''Tue d Yystellige ändere fir zum feschtzlege, wie di vereffetligt Version vu „[[:$1|$1]]“ usgwehlt un aazeigt soll wäre.'''",
 	"stabilization-perm": "Du hesch nid d Berächtigung, zum die Yystellige vu dr vereffetligte Version z ändere.\nDi aktuällen Yystellige fir „[[:$1|$1]]“ sin:",
-	"stabilization-page": "Sytename:",
 	"stabilization-leg": "Yystellige vu dr vereffetligte Version fir e Syte",
 	"stabilization-def": "Version, wu in dr normale Syteaasicht aazeigt wird",
 	"stabilization-def1": "Di vereffetligt Version; wänn s keini het, derno di aktuäll Version",

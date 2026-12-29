@@ -61,7 +61,6 @@
 	"revreview-draft-title": "Această pagină afișează modificări în așteptarea recenziei",
 	"revreview-submitedit": "Trimite schimbările",
 	"revreview-submitedit-title": "Trimite schimbările tale pentru recenzie",
-	"revreview-quick-basic-same": "'''[[{{MediaWiki:Validationpage}}|Verificat]]'''",
 	"revreview-quick-none": "'''[[{{MediaWiki:Validationpage}}|Neverificat]]'''",
 	"revreview-basic-title": "Aceasta este o versiune verificată a paginii",
 	"revreview-revnotfound": "Versiunea mai veche a paginii pe care ați cerut-o nu a fost găsită. Vă rugăm să verificați legătura pe care ați folosit-o pentru a accesa această pagină.",

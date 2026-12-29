@@ -23,7 +23,6 @@
 	"stabilization": "Estabilización de página",
 	"stabilization-text": "'''Cambiar las configuraciones de abajo para ajustar cómo la versión estable de [[:$1|$1]] es seleccionada y mostrada.'''",
 	"stabilization-perm": "Tu cuenta no tiene permiso para cambiar la configuración de la versión estable.\nLa configuración actual de [[:$1|$1]] es:",
-	"stabilization-page": "Nombre de la página:",
 	"stabilization-leg": "Confirmar la configuración de la versión estable",
 	"stabilization-def": "Revisión mostrada en la vista de página por defecto",
 	"stabilization-def1": "La versión estable; si no está presente, entonces la última revisión",

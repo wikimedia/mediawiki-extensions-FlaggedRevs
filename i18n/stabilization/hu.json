@@ -15,7 +15,6 @@
 	"stabilization": "Lap jelölt változatainak beállítása",
 	"stabilization-text": "'''Az alábbi beállítások módosításával adhatod meg a(z) [[:$1|$1]] lap közzétett változatának kiválasztási és megjelenítési módját.'''",
 	"stabilization-perm": "Nincs jogosultságod megváltoztatni a közzétett változat beállításait.\nA(z) [[:$1|$1]] lapra vonatkozó jelenlegi beállítások:",
-	"stabilization-page": "A lap címe:",
 	"stabilization-leg": "Közzétett változat beállításainak megerősítése",
 	"stabilization-def": "Az alapértelmezettként megjelenített változat",
 	"stabilization-def1": "A közzétett változat; ha nincs, akkor a jelenlegi legutolsó",

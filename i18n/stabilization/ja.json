@@ -16,7 +16,6 @@
 	"stabilization": "表示ページの固定",
 	"stabilization-text": "'''以下で [[:$1|$1]] の公開版の選択方法と表示方法を変更できます。'''",
 	"stabilization-perm": "あなたのアカウントには公開版の設定を変更する権限がありません。\n現在の [[:$1|$1]] における設定は以下の通りです:",
-	"stabilization-page": "ページ名:",
 	"stabilization-leg": "公開版の設定確認",
 	"stabilization-def": "ページに既定で表示する版",
 	"stabilization-def1": "公開版、それがない場合は、最新版",

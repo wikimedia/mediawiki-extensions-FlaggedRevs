@@ -63,7 +63,6 @@
 	"apihelp-stabilize-example-general": "A [[Test]] lap beállítása, hogy alapértelmezetten a közzétett változat jelenjen meg",
 	"apihelp-stabilize-example-protect": "Az ellenőrzéses védelem eltávolítása a [[Test]] lapról",
 	"apierror-flaggedrevs-notreviewable": "A megadott lap nem ellenőrizhető.",
-	"apierror-flaggedrevs-notsamepage": "A lapváltozatok nem ugyanahhoz a laphoz tartoznak.",
 	"apierror-flaggedrevs-pagedoesnotexist": "A megadott lap nem létezik.",
 	"apierror-flaggedrevs-cantreview": "Nincs meg a szükséges jogosultságod a megadott jelölések beállításához.",
 	"apierror-flaggedrevs-toolow": "A jelöléseket vagy mind nullára kell állítani, vagy egyiket sem.",

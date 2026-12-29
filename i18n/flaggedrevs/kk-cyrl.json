@@ -50,8 +50,6 @@
 	"revreview-edited-section": "«[[#$1|$2]]» деп аталған бет бөліміне қайту.",
 	"revreview-newest-basic": "[{{fullurl:{{FULLPAGENAMEE}}|stable=1}} Ең соңғы шолынған нұсқасы]\n([{{fullurl:{{#Special:ReviewedVersions}}|page={{FULLPAGENAMEE}}}} барлық тізімі]) <i>$2</i> кезінде [{{fullurl:{{#Special:Log}}|type=review&page={{FULLPAGENAMEE}}}} бекітілді]. [{{fullurl:{{FULLPAGENAMEE}}|oldid=$1&diff=cur}} $3 {{PLURAL:$3|өзгерісіне|өзгерісіне}}] сын беруі {{PLURAL:$3|керек|керек}}.",
 	"revreview-noflagged": "Бұл беттің сын берілген нұсқалары мында жоқ, сондықтан бұның сапасы\n'''[[{{MediaWiki:Validationpage}}|тексерілмеген]]''' болуы мүмкін.",
-	"revreview-quick-basic": "'''[[{{MediaWiki:Validationpage}}|Тексерілген]]''' [{{fullurl:{{FULLPAGENAMEE}}|oldid=$1&diff=cur}} тексерілмеген өзгеріс көрсету]]",
-	"revreview-quick-basic-same": "'''[[{{MediaWiki:Validationpage}}|Тексерілген]]'''",
 	"revreview-quick-none": "'''[[{{MediaWiki:Validationpage}}|Тексерілмеген]]'''",
 	"revreview-basic-title": "Бұл беттің тексерілген нұсқасы",
 	"revreview-visibility-synced": "Осы беттің [[{{MediaWiki:Validationpage}}|тиянақты нұсқасы]] бар, бұл\n[{{fullurl:{{#Special:Stabilization}}|page={{FULLPAGENAMEE}}}} бапталауы] мүмкін.",

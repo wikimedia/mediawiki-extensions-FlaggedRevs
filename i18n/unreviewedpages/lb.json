@@ -10,12 +10,10 @@
 	"unreviewedpages-legend": "Lëscht vun den net nogekuckte Säiten",
 	"unreviewedpages-category": "Kategorie:",
 	"unreviewedpages-showhide-redirect": "Viruleedunge $1",
-	"unreviewedpages-diff": "iwwerkucken",
 	"unreviewedpages-unwatched": "(net iwwerwaacht)",
 	"unreviewedpages-watched": "($1 {{PLURAL:$1|Benotzer iwwerwaacht|Benotzer iwwerwaachen}})",
 	"unreviewedpages-list": "Op dëser Säit sti Säiten, déi nach net mam Niveau, deen uginn ass, [[{{MediaWiki:Validationpage}}|nogekuckt]] goufen.",
 	"unreviewedpages-none": "Et gëtt momentan keng Säiten, déi deene Krittären entspriechen.",
-	"unreviewedpages-viewing": "(gëtt nogekuckt)",
 	"unreviewedpages-hours": "($1 {{PLURAL:$1|Stonn|Stonnen}})",
 	"unreviewedpages-days": "($1 {{PLURAL:$1|Dag|Deeg}})",
 	"unreviewedpages-recent": "(manner wéi 1 Stonn)"

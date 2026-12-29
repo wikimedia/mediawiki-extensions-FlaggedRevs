@@ -11,7 +11,6 @@
 	"stabilization": "Penstabilan laman",
 	"stabilization-text": "'''Ubah tetapan di bawah untuk melaraskan cara memilih dan memaparkan versi stabil [[:$1|$1]].'''",
 	"stabilization-perm": "Akaun anda tidak dibenarkan mengubah konfigurasi versi stabil.\nBerikut ialah tetapan semasa untuk [[:$1|$1]]:",
-	"stabilization-page": "Nama laman:",
 	"stabilization-leg": "Sahkan tetapan versi stabil",
 	"stabilization-def": "Semakan yang dipaparkan pada paparan laman asali",
 	"stabilization-def1": "Semakan stabil; jika tiada, maka semakan terkini",

@@ -15,12 +15,10 @@
 	"unreviewedpages-legend": "فهرست صفحه‌های بازبینی نشده",
 	"unreviewedpages-category": "رده:",
 	"unreviewedpages-showhide-redirect": "$1 تغییر مسیر",
-	"unreviewedpages-diff": "بازبینی",
 	"unreviewedpages-unwatched": "(پی‌گیری‌نشده)",
 	"unreviewedpages-watched": "($1 {{PLURAL:$1|کاربر}} فعال پی‌گیرنده)",
 	"unreviewedpages-list": "این صفحه فهرستی از صفحاتی را نشان می‌دهد که هنوز تا سطح مشخص شده [[{{MediaWiki:Validationpage}}|بازبینی]] نشده‌اند.",
 	"unreviewedpages-none": "در حال حاضر صفحه‌ای که با این معیارها سازگار باشد وجود ندارد",
-	"unreviewedpages-viewing": "(در حال بررسی)",
 	"unreviewedpages-hours": "($1 {{PLURAL:$1|ساعت|ساعت}})",
 	"unreviewedpages-days": "($1 {{PLURAL:$1|روز|روز}})",
 	"unreviewedpages-recent": "(کمتر از ۱ ساعت)"

@@ -38,7 +38,6 @@
 	"revreview-main": "पुनरावलोकनासाठी आशयपानाची एखादी विशिष्ट आवृत्ती निवडणे गरजेचे आहे.\n[[Special:Unreviewedpages|अपुनरावलोकित पानांची यादी]] बघा.",
 	"revreview-stable1": "तुम्ही कदाचित या पानाची [{{fullurl:$1|stableid=$2}}ही खूण केलेली आवृत्ती]  \nबघायची असेल व हेही बघा कि ती सध्या या पानाची [{{fullurl:$1|stable=1}} स्थिर आवृत्ती] झाली आहे.",
 	"revreview-stable2": "तुम्ही या पानाची [{{fullurl:$1|stable=1}} स्थिर आवृत्ती] पाहू इच्छित असाल.",
-	"revreview-submit": "सादर करा",
 	"revreview-submitting": "सादर करीत आहे...",
 	"revreview-submit-review": "आवृत्ती स्वीकारा",
 	"revreview-submit-unreview": "आवृत्तीचा अस्वीकार करा",
@@ -51,7 +50,6 @@
 	"revreview-update": "कृपया,या स्थिर आवृत्तीनंतर झालेले ''(खाली दर्शविलेले)'' प्रलंबित बदल  [[{{MediaWiki:Validationpage}}|पुनरावलोकित करा]].",
 	"revreview-update-edited": "<span class=\"flaggedrevs_important\">आपले बदल अद्याप स्थिर आवृत्तीत आलेले नाहीत.</span>\n\nकृपया,आपली संपादने स्थिर आवृत्तीत दिसण्यास, खाली दर्शविलेले सर्व बदल पुनरावलोकित करा.",
 	"revreview-update-edited-prev": "<span class=\"flaggedrevs_important\">आपले बदल अद्याप स्थिर आवृत्तीत आलेले नाहीत.हे पूर्वीचे अपुनरावलोकित बदल आहेत.</span>\n\nकृपया,आपली संपादने स्थिर आवृत्तीत दिसण्यास, खाली दर्शविलेले सर्व बदल पुनरावलोकित करा.",
-	"revreview-update-includes": "साचे/चित्रे अद्यतन करण्यात आलेली आहेत. (अपुनरावलोकित पाने ठळक अक्षरात आहेत):",
 	"revreview-reject-summary": "तपशील:",
 	"revreview-reject-confirm": "हे बदल अस्वीकृत करा",
 	"revreview-reject-cancel": "रद्द करा"

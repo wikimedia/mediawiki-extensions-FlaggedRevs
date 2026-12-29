@@ -8,7 +8,6 @@
 	"stabilization": "stabilizimin e faqes",
 	"stabilization-text": "''' Ndryshimi parametrat e mëposhtëm për të rregulluar si versionin e publikuar i [[:$1|$1]] është zgjedhur dhe të shfaqet. '''",
 	"stabilization-perm": "Llogaria juaj nuk ka leje për të ndryshuar konfigurimin versionin e botuar. Këtu janë parametrat aktual për [[:$1|$1]]:",
-	"stabilization-page": "Emri i faqes:",
 	"stabilization-leg": "Paneli i Konfirmo publikuar versionin",
 	"stabilization-def": "Revision shfaqet në faqe të parë default",
 	"stabilization-def1": "Versioni i publikuar, e nëse nuk është i pranishëm, atëherë / draftin aktual",

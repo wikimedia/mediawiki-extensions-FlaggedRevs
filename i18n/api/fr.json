@@ -67,7 +67,6 @@
 	"apihelp-stabilize-example-general": "Positionner [[Test]] pour afficher la version stable par défaut",
 	"apihelp-stabilize-example-protect": "Supprimer la protection de relecture de [[Test]]",
 	"apierror-flaggedrevs-notreviewable": "La page fournie ne peut pas être relue.",
-	"apierror-flaggedrevs-notsamepage": "Les versions n’appartiennent pas à la même page.",
 	"apierror-flaggedrevs-pagedoesnotexist": "La page fournie n’existe pas.",
 	"apierror-flaggedrevs-cantreview": "Vous n’avez pas les droits nécessaires pour positionner les indicateurs spécifiés.",
 	"apierror-flaggedrevs-toolow": "Soit tous, soit aucun des indicateurs doivent être mis à zéro.",

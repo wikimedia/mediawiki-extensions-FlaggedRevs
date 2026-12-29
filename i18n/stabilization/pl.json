@@ -16,7 +16,6 @@
 	"stabilization": "Widoczna wersja strony",
 	"stabilization-text": "'''Ustaw poniżej, w jaki sposób ma być wybierana i wyświetlana opublikowana wersja strony [[:$1|$1]].'''",
 	"stabilization-perm": "Nie masz wystarczających uprawnień, aby zmienić konfigurację wersji oznaczonych.\nPoniżej znajdują się aktualne ustawienia dla strony [[:$1|$1]].",
-	"stabilization-page": "Nazwa strony:",
 	"stabilization-leg": "Zatwierdź konfigurację wersji opublikowanej",
 	"stabilization-def": "Wersja strony wyświetlana domyślnie",
 	"stabilization-def1": "Ostatnia wersja przejrzana, a jeśli nie istnieje, to wersja bieżąca",

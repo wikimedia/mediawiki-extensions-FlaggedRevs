@@ -9,7 +9,6 @@
 	"stabilization": "Stabilizassion de pagina",
 	"stabilization-text": "'''Canbia le inpostassion qua soto par stabilir come la version stabile de [[:$1|$1]] la vegna selessionà e mostrà.'''",
 	"stabilization-perm": "No ti gà i permessi necessari par canbiar le inpostassion de la version publicà.\nChì ghe xe le inpostassion atuali par [[:$1|$1]]:",
-	"stabilization-page": "Nome de la pagina:",
 	"stabilization-leg": "Conferma le inpostassion par la version publicà",
 	"stabilization-def": "Version mostrà par default quando se varda la pagina",
 	"stabilization-def1": "La revision stabile; se no ghe n'è, alora l'ultima revision",

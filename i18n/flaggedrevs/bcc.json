@@ -35,8 +35,6 @@
 	"revreview-accuracy-4": "نمایان",
 	"revreview-current": "پیش نویس",
 	"revreview-draft-title": "مقاله پیش نویس",
-	"revreview-quick-basic": "'''[[{{MediaWiki:Validationpage}}|رویت بیتگ مقاله]]''' [{{fullurl:{{FULLPAGENAMEE}}|oldid=$1&diff=cur}}به گند پیش نویس]]",
-	"revreview-quick-basic-same": "'''[[{{MediaWiki:Validationpage}}|رویت بیتگ مقاله]]'''",
 	"revreview-quick-none": "'''[[{{MediaWiki:Validationpage}}|هنوکین بازبینی]]''' (بی بازبینی)",
 	"revreview-basic-title": "رویت بیتگ مقاله",
 	"revreview-revnotfound": "کدیمی بازبینی چه ای صفحه که شما لوٹیت ودیگ نه بوت. لطفا URL که شما په رستن په ای صفحه استفاده کنیت کنترلی کنیت.",

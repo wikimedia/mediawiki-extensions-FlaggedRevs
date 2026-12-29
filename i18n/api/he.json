@@ -63,7 +63,6 @@
 	"apihelp-stabilize-example-general": "הגדרת [[Test]] שיציג את המהדורה היציבה לפי ברירת המחדל",
 	"apihelp-stabilize-example-protect": "הסרת הגנת סקירה מ־[[Test]]",
 	"apierror-flaggedrevs-notreviewable": "הדף שסופק אינו ניתן לסקירה.",
-	"apierror-flaggedrevs-notsamepage": "הגרסאות אינן שייכות לאותו הדף.",
 	"apierror-flaggedrevs-pagedoesnotexist": "הדף שסופק אינו קיים.",
 	"apierror-flaggedrevs-cantreview": "אין לך מספיק הרשאות כדי להגדיר את הדגלים שציינת.",
 	"apierror-flaggedrevs-toolow": "כל הדגלים או אף לא אחד מהדגלים צריכים להיות מוגדרים לאפס.",

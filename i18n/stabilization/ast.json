@@ -9,7 +9,6 @@
 	"stabilization": "Estabilización de páxines",
 	"stabilization-text": "'''Camudar les preferencies d'embaxo p'axustar cómo se seleiciona y s'amuesa la versión estable de [[:$1|$1]].'''",
 	"stabilization-perm": "La to cuenta nun tienen permisos pa camudar la configuración de la versión estable.\nEsta ye la configuración actual de [[:$1|$1]]:",
-	"stabilization-page": "Nome de la páxina:",
 	"stabilization-leg": "Confirmar la configuración de la versión estable",
 	"stabilization-def": "Revisión que s'amuesa na vista de páxina predeterminada",
 	"stabilization-def1": "La versión estable; si nun la hai, entós la cabera revisión",

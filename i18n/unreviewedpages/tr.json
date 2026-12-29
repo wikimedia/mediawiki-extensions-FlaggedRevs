@@ -13,12 +13,10 @@
 	"unreviewedpages-legend": "İncelenmemiş içerik sayfalarını listele",
 	"unreviewedpages-category": "Kategori:",
 	"unreviewedpages-showhide-redirect": "Yönlendirmeleri $1",
-	"unreviewedpages-diff": "incele",
 	"unreviewedpages-unwatched": "(izlenmiyor)",
 	"unreviewedpages-watched": "($1 etkin kullanıcı izliyor)",
 	"unreviewedpages-list": "Bu sayfa, belirlenen seviyeye göre [[{{MediaWiki:Validationpage}}|incelenmemiş]] içerik sayfalarını listeler.",
 	"unreviewedpages-none": "Şu anda bu kriterleri karşılayan herhangi bir sayfa bulunmamaktadır.",
-	"unreviewedpages-viewing": "(inceleme aşamasında)",
 	"unreviewedpages-hours": "($1 {{PLURAL:$1|saat}})",
 	"unreviewedpages-days": "($1 {{PLURAL:$1|gün}})",
 	"unreviewedpages-recent": "(1 saatten az)"

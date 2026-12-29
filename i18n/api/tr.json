@@ -66,7 +66,6 @@
 	"apihelp-stabilize-example-general": "Varsayılan olarak kararlı revizyonu görüntülemek için [[Test]]'i ayarlayın",
 	"apihelp-stabilize-example-protect": "İnceleme korumasını [[Test]]'den kaldırın",
 	"apierror-flaggedrevs-notreviewable": "Sağlanan sayfa incelenemez.",
-	"apierror-flaggedrevs-notsamepage": "Revizyonlar aynı sayfaya ait değil.",
 	"apierror-flaggedrevs-pagedoesnotexist": "Sağlanan sayfa mevcut değil.",
 	"apierror-flaggedrevs-cantreview": "Belirtilen işaretleri ayarlamak için gerekli haklara sahip değilsiniz.",
 	"apierror-flaggedrevs-toolow": "İşaretlerin tümü veya hiçbiri sıfıra ayarlanmalıdır.",

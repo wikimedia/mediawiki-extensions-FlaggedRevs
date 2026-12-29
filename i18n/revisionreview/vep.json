@@ -22,7 +22,6 @@
 	"revreview-main": "Pidab valita lehtpolen versii arvostelendan täht.\n\nKc. [[Special:Unreviewedpages|kodvmatomiden lehtpoliden nimikirjutez]].",
 	"revreview-stable1": "Voib olda, teil linneb taht lugeda necen lehtpolen [{{fullurl:$1|stableid=$2}} znamoitud versijad] vai [{{fullurl:$1|stable=1}} publikoitud versijad], ku se om wikiš.",
 	"revreview-stable2": "Sab kacta necen lehtpolen [{{fullurl:$1|stable=1}} publikuidud versii].",
-	"revreview-submit": "Oigeta",
 	"revreview-submitting": "Oigendamine...",
 	"revreview-submit-review": "Vahvištoitta versii",
 	"revreview-submit-unreview": "Heitta vahvištoitand",
@@ -30,7 +29,6 @@
 	"revreview-successful2": "'''Virg om heittud [[:$1|$1]]-versijaspäi.'''",
 	"revreview-toolow": "Pidab kirjutada kaikuččiden znamoičedoiden täht korktemb tazopind, mi \"vähehk\", miše versii lugetihe kodvdud.\nMiše heitta necen versijan kodvindan tunduz, paingat \"ei ole znamoitud\".\nOlgat hüväd, paingat kaclimes \"Tagaze\"-painim, miše kirjutada znamoičendad udes.",
 	"revreview-update": "Olgat hüväd, [[{{MediaWiki:Validationpage}}|kodvgat]] toižetused \"(alemba ozutadud)\" vahvištoittud versijaha.",
-	"revreview-update-includes": "Udištadud šablonad/failad (kodvmatomad oma anttud sanktal šriftal):",
 	"revreview-reject-cancel": "Heitta pätand",
 	"revreview-tt-flag": "Vahvištoitkat nece versii i znamoikat se kut kodvdud",
 	"revreview-tt-unflag": "Heitkat poiš necen versijan vahvištoitand  i znamoikat se kut kodvmatoi"

@@ -11,7 +11,6 @@
 	"stabilization": "Ổn định trang",
 	"stabilization-text": "'''Thay đổi thiết lập dưới đây để điều chỉnh cách lựa chọn và hiển thị phiên bản ổn định của [[:$1|$1]].'''",
 	"stabilization-perm": "Tài khoản của bạn không có quyền thay đổi cấu hình phiên bản ổn định.\nDưới đây là các thiết lập hiện hành cho [[:$1|$1]]:",
-	"stabilization-page": "Tên trang:",
 	"stabilization-leg": "Xác nhận cài đặt phiên bản ổn định",
 	"stabilization-def": "Phiên bản được hiển thị ở chế độ xem trang mặc định",
 	"stabilization-def1": "Phiên bản ổn định; nếu không đặt thì là phiên bản mới nhất",

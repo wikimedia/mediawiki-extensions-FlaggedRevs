@@ -65,7 +65,6 @@
 	"apihelp-stabilize-example-general": "Sett [[Test]] til å vise den stabile sideversjonen som standard",
 	"apihelp-stabilize-example-protect": "Fjern gjennomgangs-beskyttelse fra [[Test]]",
 	"apierror-flaggedrevs-notreviewable": "Den gitte siden kan ikke gjennomgås.",
-	"apierror-flaggedrevs-notsamepage": "Sideversjonene tilhører ikke samme side.",
 	"apierror-flaggedrevs-pagedoesnotexist": "Den gitte siden eksisterer ikke.",
 	"apierror-flaggedrevs-cantreview": "Du har ikke de nødvendige rettighetene til å sette de gitte flaggene.",
 	"apierror-flaggedrevs-toolow": "Enten alle eller ingen av flaggene har blitt satt til null.",

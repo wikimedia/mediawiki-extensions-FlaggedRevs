@@ -12,7 +12,6 @@
 	"stabilization": "Stabilizace stránky",
 	"stabilization-text": "'''Změňte nastavení níže pro přizpůsobení toho, jak se vybírá stabilní verze stránky [[:$1|$1]] a co se zobrazí.'''",
 	"stabilization-perm": "Tento účet nemá povoleno měnit nastavení stabilní verze. Níže je současné nastavení stránky [[:$1|$1]]:",
-	"stabilization-page": "Jméno stránky:",
 	"stabilization-leg": "Potvrdit nastavení stabilní verze",
 	"stabilization-def": "Verze zobrazená jako výchozí",
 	"stabilization-def1": "Stabilní revize; pokud neexistuje, je to současná revize/návrh",

@@ -67,7 +67,6 @@
 	"apihelp-stabilize-example-general": "Standart olaraq stabil versiyanı göstərmək üçün [[Test]]i seçin",
 	"apihelp-stabilize-example-protect": "[[Test]]dən nəzərdən qoruma rədd et",
 	"apierror-flaggedrevs-notreviewable": "Təqdim olunan səhifə nəzərdən keçirilə bilməz.",
-	"apierror-flaggedrevs-notsamepage": "Düzəlişlər eyni səhifəyə aid deyil.",
 	"apierror-flaggedrevs-pagedoesnotexist": "Təqdim olunan səhifə yoxdur.",
 	"apierror-flaggedrevs-cantreview": "Xüsusi bildirişləri müəyyən etmək üçün hüquqlara sahib olmağınıza ehtiyac yoxdur.",
 	"apierror-flaggedrevs-toolow": "Bildirişlərin hamısının və ya heç birinin 0 səviyyəsində təyin edilməsi.",

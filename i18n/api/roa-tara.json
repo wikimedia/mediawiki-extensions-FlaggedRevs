@@ -62,7 +62,6 @@
 	"apihelp-stabilize-example-general": "'Mboste [[Test]] da fà 'ndrucà 'a versione stabbile predefinite",
 	"apihelp-stabilize-example-protect": "Lìve 'a protezzione de revisione da [[Test]]",
 	"apierror-flaggedrevs-notreviewable": "'A pàgene scacchiate non g'è revisionabbele.",
-	"apierror-flaggedrevs-notsamepage": "Le revisiune non g'appartenene a 'a stessa pàgene.",
 	"apierror-flaggedrevs-pagedoesnotexist": "'A pàgena date non g'esiste.",
 	"apierror-flaggedrevs-cantreview": "Non ge tìne le permesse pe 'mbostà le condrassegne specificate.",
 	"apierror-flaggedrevs-toolow": "Tutte o nisciune de le condrassegne onne essere 'mbostate a zero.",

@@ -18,7 +18,6 @@
 	"apihelp-stabilize-param-autoreview": "Batasan peninjauan otomatis.",
 	"apihelp-stabilize-param-review": "Tinjau halaman ini.",
 	"apierror-flaggedrevs-notreviewable": "Halaman yang diberikan tidak dapat ditinjau.",
-	"apierror-flaggedrevs-notsamepage": "Revisi bukan milik halaman yang sama.",
 	"apierror-flaggedrevs-pagedoesnotexist": "Halaman yang diberikan tidak ada.",
 	"apierror-flaggedrevs-cantreview": "Anda tidak memiliki hak akses mencukupi untuk mengatur penanda tertentu."
 }

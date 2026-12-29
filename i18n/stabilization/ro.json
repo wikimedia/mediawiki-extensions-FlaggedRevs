@@ -16,7 +16,6 @@
 	"stabilization-tab": "config.",
 	"stabilization": "Stabilizarea paginii",
 	"stabilization-perm": "Contul tău nu are permisiunea de a schimba versiunea stabilă a configurației.\nIată configurația curentă pentru [[:$1|$1]]:",
-	"stabilization-page": "Numele paginii:",
 	"stabilization-leg": "Confirmați setările versiunii stabile",
 	"stabilization-def": "Versiune afișată pe vizualizarea implicită a paginii",
 	"stabilization-def1": "Revizia stabilă; dacă nu există, atunci cea curentă",

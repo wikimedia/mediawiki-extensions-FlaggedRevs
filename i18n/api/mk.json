@@ -62,7 +62,6 @@
 	"apihelp-stabilize-example-general": "Задајте го [[Test]] за да се прикажува постојаната преработка по основно",
 	"apihelp-stabilize-example-protect": "Отстрани ја заштитата при проверка од [[Test]]",
 	"apierror-flaggedrevs-notreviewable": "Укажаната страница е непроверлива.",
-	"apierror-flaggedrevs-notsamepage": "Преработките не припаѓаат на иста страница.",
 	"apierror-flaggedrevs-pagedoesnotexist": "Укажаната страница на постои.",
 	"apierror-flaggedrevs-cantreview": "Ги немате потребните права за да ги задавате укажаните ознаки.",
 	"apierror-flaggedrevs-toolow": "Нула може да се зададе или на сите или на ниедна ознака.",

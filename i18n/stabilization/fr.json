@@ -19,7 +19,6 @@
 	"stabilization": "Stabilisation de page",
 	"stabilization-text": "'''Modifiez les paramètres ci-dessous pour définir la façon dont la version stable de [[:$1|$1]] est sélectionnée et affichée.'''",
 	"stabilization-perm": "Votre compte n’a pas le droit de changer la configuration de la version stable publiée.\nVoici les paramètres actuels de [[:$1|$1]] :",
-	"stabilization-page": "Nom de la page :",
 	"stabilization-leg": "Confirmer le paramétrage de la version stable publiée",
 	"stabilization-def": "Version affichée lors de l’affichage par défaut de la page",
 	"stabilization-def1": "La version stable publiée ; s’il n’y en a aucune, alors la dernière version.",

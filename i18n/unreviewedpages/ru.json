@@ -20,12 +20,10 @@
 	"unreviewedpages-legend": "Список непроверенных статей",
 	"unreviewedpages-category": "Категория:",
 	"unreviewedpages-showhide-redirect": "$1 перенаправления",
-	"unreviewedpages-diff": "проверить",
 	"unreviewedpages-unwatched": "(не следят)",
 	"unreviewedpages-watched": "({{PLURAL:$1|следит $1 активный участник|следят $1 активных участника|следят $1 активных участников}})",
 	"unreviewedpages-list": "Эта страница содержит статьи, которые ещё ''не'' были [[{{MediaWiki:Validationpage}}|отпатрулированы]].",
 	"unreviewedpages-none": "В настоящий момент нет страниц, удовлетворяющих указанным условиям.",
-	"unreviewedpages-viewing": "(проверяется)",
 	"unreviewedpages-hours": "($1 {{PLURAL:$1|час|часа|часов}})",
 	"unreviewedpages-days": "($1 {{PLURAL:$1|день|дня|дней}})",
 	"unreviewedpages-recent": "(менее 1 часа)"

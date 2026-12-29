@@ -62,7 +62,6 @@
 	"apihelp-stabilize-example-general": "Definir que [[Test]] monstra le version stabile per predefinition",
 	"apihelp-stabilize-example-protect": "Retirar le protection de revision de [[Test]]",
 	"apierror-flaggedrevs-notreviewable": "Le pagina fornite non pote esser revidite.",
-	"apierror-flaggedrevs-notsamepage": "Le versiones non pertine al mesme pagina.",
 	"apierror-flaggedrevs-pagedoesnotexist": "Le pagina fornite non existe.",
 	"apierror-flaggedrevs-cantreview": "Tu non ha le derectos necessari pro fixar le marcas specificate.",
 	"apierror-flaggedrevs-toolow": "O tote le marcas o nulle marca debe esser mittite a zero.",

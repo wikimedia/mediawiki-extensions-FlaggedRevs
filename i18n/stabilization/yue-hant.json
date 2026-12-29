@@ -9,7 +9,6 @@
 	"stabilization": "穩定頁",
 	"stabilization-text": "'''改下面嘅設定去調節所揀嘅[[:$1|$1]]之穩定版如何顯示。'''",
 	"stabilization-perm": "你嘅戶口無權限去改穩定版設定。\n呢度有現時[[:$1|$1]]嘅設定:",
-	"stabilization-page": "版名:",
 	"stabilization-leg": "確認穩定版嘅設定",
 	"stabilization-def": "響預設版視嘅修訂顯示",
 	"stabilization-def1": "穩定修訂；如果未有，就係現時嘅",

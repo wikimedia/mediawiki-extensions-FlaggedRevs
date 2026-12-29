@@ -62,7 +62,6 @@
 	"apihelp-stabilize-example-general": "Nastavitev [[Test]] za prikaz stabilne redakcije po privzetem",
 	"apihelp-stabilize-example-protect": "Odstranitev zaščite pred pregledom za [[Test]]",
 	"apierror-flaggedrevs-notreviewable": "Navedene strani ni mogoče pregledati.",
-	"apierror-flaggedrevs-notsamepage": "Redakcije ne pripadajo isti strani.",
 	"apierror-flaggedrevs-pagedoesnotexist": "Predložena stran ne obstaja.",
 	"apierror-flaggedrevs-cantreview": "Nimate potrebnih pravic za nastavitev navedenih zastavic.",
 	"apierror-flaggedrevs-toolow": "Na nič morajo biti nastavljene vse zastavice ali nobena zastavica.",

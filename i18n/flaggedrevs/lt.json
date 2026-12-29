@@ -77,8 +77,6 @@
 	"revreview-draft-title": "Šiame puslapyje pateikiami laukiantys patvirtinimo pakeitimai",
 	"revreview-submitedit": "Siųsti pakeitimus",
 	"revreview-submitedit-title": "Siųsti pakeitimus perižiurai",
-	"revreview-quick-basic": "'''[[{{MediaWiki:Validationpage}}|Patvirtintas]]''' [[{{fullurl:{{FULLPAGENAMEE}}|oldid=$1&diff=cur}} patvirtinimo laukiantys pakeitimai]]",
-	"revreview-quick-basic-same": "'''[[{{MediaWiki:Validationpage}}|Patvirtintas]]'''",
 	"revreview-quick-none": "'''[[{{MediaWiki:Validationpage}}|Nepatvirtintas]]'''",
 	"revreview-basic-title": "Tai šio puslapio patvirtinta versija",
 	"revreview-revnotfound": "Norima puslapio versija nerasta. Patikrinkite URL, kuriuo patekote į šį puslapį.",

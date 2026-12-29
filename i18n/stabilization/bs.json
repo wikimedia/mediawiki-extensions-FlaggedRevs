@@ -10,7 +10,6 @@
 	"stabilization": "Stabilizacija stranice",
 	"stabilization-text": "'''Promijenite postavke ispod da biste podesili kako će se stabilna verzija stranice [[:$1|$1]] izabrati i prikazati.'''",
 	"stabilization-perm": "Vaš račun nema dopuštenje da mijenja postavke stabilne verzije.\nOvdje su trenutne postavke za [[:$1|$1]]:",
-	"stabilization-page": "Naslov stranice:",
 	"stabilization-leg": "Potvrdi postavke stabilne verzije",
 	"stabilization-def": "Verzija prikazana na predodređenom prikazu stranice",
 	"stabilization-def1": "Stabilna verzija; ako ne postoji, onda najnovija izmjena",

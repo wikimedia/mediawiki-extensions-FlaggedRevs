@@ -63,7 +63,6 @@
 	"apihelp-stabilize-example-general": "Fixar [[Test]] para amosar a revisión estable por defecto",
 	"apihelp-stabilize-example-protect": "Eliminar a protección de revisión de [[Test]]",
 	"apierror-flaggedrevs-notreviewable": "A páxina proporcionada non é revisable.",
-	"apierror-flaggedrevs-notsamepage": "As revisións non pertencen á mesma páxina.",
 	"apierror-flaggedrevs-pagedoesnotexist": "A páxina proporcionada non existe.",
 	"apierror-flaggedrevs-cantreview": "Non ten os dereitos necesarios para inicializar os indicadores especificados.",
 	"apierror-flaggedrevs-toolow": "Ou todas ou ningunha das marcas teñen que fixarse a cero.",

@@ -10,6 +10,5 @@
 	"pendingchanges-hours": "($1 {{PLURAL:$1|tiima|tiimaa}})",
 	"pendingchanges-recent": "(alle yksi tiima)",
 	"pendingchanges-category": "Katekuuri:",
-	"pendingchanges-onwatchlist": "Valvontalistallani olevat sivut",
-	"pendingchanges-stable": "Vakautettu versuuni oletuksena"
+	"pendingchanges-onwatchlist": "Valvontalistallani olevat sivut"
 }

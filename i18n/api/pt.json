@@ -64,7 +64,6 @@
 	"apihelp-stabilize-example-general": "Configurar [[Test]] para apresentar a revisão estável por padrão",
 	"apihelp-stabilize-example-protect": "Remover a proteção por revisão de [[Test]]",
 	"apierror-flaggedrevs-notreviewable": "A página fornecida não é pode ser sujeita a revisão.",
-	"apierror-flaggedrevs-notsamepage": "As revisões não pertencem à mesma página.",
 	"apierror-flaggedrevs-pagedoesnotexist": "A página fornecida não existe.",
 	"apierror-flaggedrevs-cantreview": "Não tem os privilégios necessários para definir as marcações especificadas.",
 	"apierror-flaggedrevs-toolow": "Ou todas ou nenhuma das marcações têm de ser zero.",
