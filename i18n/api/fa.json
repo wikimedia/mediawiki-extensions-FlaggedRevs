@@ -3,9 +3,11 @@
 		"authors": [
 			"Jeeputer",
 			"Ladsgroup",
-			"Reza1615"
+			"Reza1615",
+			"LProfo"
 		]
 	},
+	"apihelp-query+oldreviewedpages-param-maxsize": "بیشینهٔ اندازهٔ تغییر تعداد نویسه.",
 	"apihelp-query+oldreviewedpages-param-category": "فقط صفحه‌های موجود در ردهٔ مشخص‌شده نمایش یابند.",
 	"apihelp-query+oldreviewedpages-param-filterredir": "چگونگی پالایش تغییرمسیرها.",
 	"apihelp-query+oldreviewedpages-param-limit": "مجموع تعداد صفحه‌هایی که باید برگردانده‌شوند.",
